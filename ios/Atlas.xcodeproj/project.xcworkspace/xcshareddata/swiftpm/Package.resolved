@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jkrenge/boring-ass-app-kit",
       "state" : {
-        "revision" : "14b77dcf06a20cecd189c5e9ba765daf185a9a62",
-        "version" : "0.2.1"
+        "revision" : "86d3d33ff570a8019531188b208f4782eb326c8f",
+        "version" : "0.2.2"
       }
     },
     {

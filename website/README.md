@@ -76,6 +76,6 @@ grep -rn 'TODO(owner)\|class="todo"' website
 - [ ] **App Store link.** `index.html`, hero notice. Replace the "Coming soon" stamp and paragraph with a link to the App Store page. Use Apple's official badge artwork only as provided, from Apple's marketing resources.
 - [ ] **Safari App Store banner** (optional, once live). Uncomment the `apple-itunes-app` meta tag in `index.html` and fill in the app ID.
 - [x] **Screenshots.** Retaken for 1.0 (2) on 2026-11-25 with `scripts/screenshots.sh`; alt text checked. Run it again after any visible change so the pictures match what ships.
-- [ ] **App Store Connect.** Use `https://atlas-practice.app/privacy/` as the Privacy Policy URL and `https://atlas-practice.app/support/` as the Support URL. The App Privacy answers must match `ios/Atlas/PrivacyInfo.xcprivacy` and the privacy page: Crash Data, Performance Data, Other Diagnostic Data, Product Interaction, Email Address and Customer Support, none linked to the user and none used for tracking.
+- [ ] **App Store Connect.** Use `https://atlas-practice.app/privacy/` as the Privacy Policy URL and `https://atlas-practice.app/support/` as the Support URL. The App Privacy answers must match `ios/Atlas/PrivacyInfo.xcprivacy` and the privacy page: Crash Data, Performance Data, Other Diagnostic Data, Product Interaction, Email Address and Customer Support, none used for tracking. Email Address and Customer Support are linked to the user; the rest are not.
 
-When the privacy policy changes, update its effective date (currently 2026-11-26).
+When the privacy policy changes, update its effective date (currently 2026-11-29).

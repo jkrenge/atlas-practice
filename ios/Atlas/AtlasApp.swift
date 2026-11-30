@@ -6,7 +6,11 @@ import UIKit
 struct AtlasApp: App {
     @State private var progress = ProgressStore()
     // First thing at launch: this installs the crash reporter.
-    init() { BoringKit.start(api: AtlasLinks.api) }
+    init() {
+        BoringKit.start(api: AtlasLinks.api)
+        // UI tests and screenshots run without Game Center's sign-in banner.
+        if !ProcessInfo.processInfo.arguments.contains("--ui-testing") { GameCenter.shared.start() }
+    }
     var body: some Scene {
         WindowGroup {
             LibraryScreen()
@@ -307,6 +311,7 @@ struct PackScreen: View {
                 hero
                 featured(.find)
                 modeSection("Against the clock", modes: modes.filter { $0 == .challenge })
+                if modes.contains(.challenge) { LeaderboardButton(map: pack.id) }
                 modeSection("On the map", modes: modes.filter { $0.usesMap && !$0.isLocation && $0 != .find })
                 modeSection("Names & facts", modes: modes.filter { !$0.usesMap })
                 modeSection("Place a pin", modes: modes.filter { $0.isLocation && $0 != .challenge })
@@ -767,6 +772,7 @@ struct PracticeScreen: View {
         .onChange(of: session.isComplete) { _, complete in
             guard complete else { return }
             progress.save(session, map: pack.id)
+            if session.mode == .challenge { GameCenter.shared.submit(session.score, map: pack.id) }
             Usage.track("practice_finished", [
                 "map": pack.id, "mode": session.mode.rawValue,
                 "correct": session.firstAttemptCorrect, "total": session.primaryCount])
@@ -1243,6 +1249,7 @@ struct PracticeScreen: View {
             Button("Another round", action: restart)
                 .buttonStyle(PrimaryButtonStyle()).keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("practice-again")
+            if session.mode == .challenge { LeaderboardButton(map: pack.id) }
             Button { dismiss() } label: { Text("Done").frame(maxWidth: .infinity) }
                 .buttonStyle(SecondaryButtonStyle()).accessibilityIdentifier("finish-practice")
         }

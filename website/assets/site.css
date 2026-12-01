@@ -276,6 +276,9 @@ main { flex: 1; padding-bottom: clamp(3rem, 8vw, 5rem); }
 .button:hover { background: #fff; }
 .button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
 .button.primary:hover { background: #173d52; }
+/* Apple's badge, unmodified; Apple asks for at least 40 px tall. */
+.store-badge { display: inline-block; line-height: 0; border-radius: 8px; }
+.store-badge img { display: block; }
 
 /* ---- Home ---- */
 

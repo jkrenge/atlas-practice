@@ -8,9 +8,9 @@ import json
 from pathlib import Path
 
 import shapefile
-from shapely import make_valid
+from shapely import coverage_union_all, make_valid
 from shapely.geometry import shape, mapping, MultiPolygon, Polygon
-from shapely.ops import unary_union
+from shapely.ops import polygonize, unary_union
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / 'data/sources'
@@ -107,6 +107,107 @@ def focused_neighborhoods(local, boroughs):
         f['properties']['shorelineSourceId'] = 'nyc-boroughs'
         f['properties']['shorelineAreaID'] = shore['id']
     return result
+
+
+def polygonal(geometry):
+    """Polygons only: clipping touching shorelines can leave zero-area lines and points."""
+    if geometry.geom_type == 'GeometryCollection':
+        geometry = unary_union([g for g in geometry.geoms if g.geom_type in ('Polygon', 'MultiPolygon')])
+    if geometry.is_empty or geometry.geom_type not in ('Polygon', 'MultiPolygon'):
+        raise ValueError('No land remains after clipping')
+    return geometry
+
+
+def merged(geometries):
+    return mapping(polygonal(unary_union(geometries)))
+
+
+def los_angeles():
+    csa = {f['properties']['LABEL']: make_valid(shape(f['geometry']))
+           for f in json.loads((SOURCES / 'la-county-csa.geojson').read_text())['features']
+           if f['properties']['Feat_Type'] == 'Land'}
+    # San Clemente Island (Navy, about 100 km offshore) would double the map's height.
+    del csa['Unincorporated - San Clemente Island']
+    land = unary_union(list(csa.values()))
+    regions = [feature(f"LA-REGION-{p['AREA_NUM']}", p['AREA_NAME'].removesuffix(' Planning Area'),
+                       mapping(polygonal(make_valid(shape(row['geometry'])).intersection(land))),
+                       quizEligible=True)
+               for row in json.loads((SOURCES / 'la-county-drp-planning-areas.geojson').read_text())['features']
+               for p in [row['properties']]]
+    groups = json.loads((ROOT / 'data/la-learning-areas.json').read_text())
+    members = [m for g in groups for m in g['members']]
+    if sorted(members) != sorted(csa):
+        raise ValueError('LA practice areas must use each CSA land record exactly once')
+    areas = [feature(g['id'], g['name'], merged([csa[m] for m in g['members']]), region=g['parent'],
+                     sourceId='la-county-csa', sourceAreaIDs=g['members'], quizEligible=True) for g in groups]
+    return regions, areas
+
+
+def bay_area():
+    names = ['Alameda', 'Contra Costa', 'Marin', 'Napa', 'San Francisco', 'San Mateo', 'Santa Clara', 'Solano', 'Sonoma']
+    counties = {row.record['NAME']: (row.record['GEOID'], shape(row.shape.__geo_interface__))
+                for row in records('cb_2025_us_county_500k.zip')
+                if row.record['STATEFP'] == '06' and row.record['NAME'] in names}
+    places = {row.record['GEOID']: (row.record['NAME'], shape(row.shape.__geo_interface__))
+              for row in records('cb_2025_06_place_500k.zip')}
+    county_areas = [feature('BAY-COUNTY-' + geoid, name, mapping(geometry), quizEligible=True)
+                    for name, (geoid, geometry) in sorted(counties.items())]
+
+    city_areas = []
+    for g in json.loads((ROOT / 'data/bay-area-learning-areas.json').read_text()):
+        land = counties[g['parent']][1]
+        if 'place' in g:
+            name, geometry = places[g['place']]
+            if name != g['name']:
+                raise ValueError(f"Census place {g['place']} is {name}, not {g['name']}")
+            geometry = polygonal(geometry.intersection(land))
+        else:
+            geometry = land
+            if g.get('remainder'):
+                geometry = land.difference(unary_union([shape(a['geometry']) for a in city_areas
+                                                        if a['properties']['county'] == g['county']]))
+        city_areas.append(feature(g['id'], g['name'], mapping(geometry), county=g['parent'],
+                                  sourceId='census-cb-2025', quizEligible=True))
+    # County pockets under 1 km² (mostly unincorporated islands) join the city that borders them most.
+    for remainder in [a for a in city_areas if a['id'].endswith('-OTHER')]:
+        parts = polygonal(shape(remainder['geometry']))
+        keep = []
+        for part in getattr(parts, 'geoms', [parts]):
+            if part.area * (111.32 ** 2) * 0.79 >= 1:  # km², cos(37.7°) ≈ 0.79
+                keep.append(part)
+                continue
+            neighbours = [a for a in city_areas if a is not remainder
+                          and a['properties']['county'] == remainder['properties']['county']]
+            best = max(neighbours, key=lambda a: shape(a['geometry']).buffer(1e-6).intersection(part.boundary).length)
+            best['geometry'] = merged([shape(best['geometry']), part])
+        remainder['geometry'] = merged(keep)
+
+    sf_land = counties['San Francisco'][1]
+    neighborhoods = {f['properties']['name']: make_valid(shape(f['geometry']))
+                     for f in json.loads((SOURCES / 'sf-find-neighborhoods.geojson').read_text())['features']}
+    groups = json.loads((ROOT / 'data/sf-learning-areas.json').read_text())
+    if sorted(m for g in groups for m in g['members']) != sorted(neighborhoods):
+        raise ValueError('SF practice areas must use each SF Find neighborhood exactly once')
+    # Alcatraz is in no neighborhood record: cut it out of the county land.
+    outlines = [Polygon(g['outline']) if 'outline' in g else unary_union([neighborhoods[m] for m in g['members']])
+                for g in groups]
+    # Node the areas and the shoreline together so neighbors share identical edges. Land faces go to
+    # the first area covering them; slivers under 5,000 m² between areas go to the longest border.
+    parts, gaps = [[] for _ in groups], []
+    for face in polygonize(unary_union([o.boundary for o in outlines] + [sf_land.boundary])):
+        point = face.representative_point()
+        if sf_land.covers(point):
+            owner = next((i for i, o in enumerate(outlines) if o.covers(point)), None)
+            (gaps if owner is None else parts[owner]).append(face)
+    edges = [unary_union(p).boundary for p in parts]
+    for face in gaps:
+        if face.area * 111320 ** 2 * 0.79 < 5000:
+            parts[max(range(len(parts)), key=lambda i: edges[i].intersection(face.boundary).length)].append(face)
+    sf_areas = [feature(g['id'], g['name'], mapping(coverage_union_all(p)),
+                        sourceId='sf-find-neighborhoods' if g['members'] else 'census-cb-2025',
+                        sourceAreaIDs=g['members'], shorelineSourceId='census-cb-2025', quizEligible=True)
+                for g, p in zip(groups, parts)]
+    return county_areas, city_areas, sf_areas
 
 
 def main():
@@ -218,6 +319,13 @@ def main():
                              borough=p['borough'], quizEligible=True))
     focused = focused_neighborhoods(local, boroughs)
     catalog.append(pack('nyc-neighborhoods-focused', 'NYC neighborhoods', 'area', focused, 'nyc-learning-areas'))
+    la_regions, la_areas = los_angeles()
+    catalog.append(pack('la-regions', 'Los Angeles regions', 'region', la_regions, 'la-county-drp-planning-areas'))
+    catalog.append(pack('la-neighborhoods-focused', 'LA neighborhoods', 'area', la_areas, 'la-learning-areas'))
+    bay_counties, bay_cities, sf_areas = bay_area()
+    catalog.append(pack('bay-area-counties', 'Bay Area counties', 'county', bay_counties, 'census-cb-2025'))
+    catalog.append(pack('bay-area-cities', 'Bay Area cities', 'area', bay_cities, 'bay-area-learning-areas'))
+    catalog.append(pack('sf-neighborhoods-focused', 'SF neighborhoods', 'area', sf_areas, 'sf-learning-areas'))
     write(ROOT / 'maps/catalog.json', {'schemaVersion': 2, 'maps': catalog})
     write(ROOT / 'data/nyc-neighborhood-repairs.json', repairs)
     print(json.dumps(catalog, indent=2))

@@ -80,6 +80,50 @@ After grouping, intersect each area with its own official DCP borough land polyg
 
 The focused pack replaces the 266-area pack in the catalog and selector. Its new map ID keeps earlier practice scores separate. The original candidate and source snapshots stay available for reproducibility.
 
+## Los Angeles County
+
+Both files were retrieved on 2026-12-03 from LA County's public ArcGIS services as GeoJSON in WGS 84 (`outSR=4326`). They fall under the [LA County eGIS Terms of Use](https://egis-lacounty.hub.arcgis.com/pages/terms-of-use), which cover data in the County's ArcGIS organisation: copying, publishing, distributing, adapting and commercial use are permitted; the data is provided as is; use must not suggest County endorsement; the licence ends on breach. The terms also include an indemnity clause and cap the County's liability at $100. Recommended citation: County of Los Angeles. 2026. *Title* [dataset]. Enterprise GIS Repository. Accessed 2026-12-03.
+
+| Source ID | Snapshot and download | Version | Output and selection |
+| --- | --- | --- | --- |
+| `la-county-drp-planning-areas` | `la-county-drp-planning-areas.geojson` from [DRP_Planning_Areas](https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/DRP_Planning_Areas/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson) ([item](https://www.arcgis.com/home/item.html?id=32e8fb2412a741faa5890f21f8240c57)) | Data last edited 2026-03-26 | 11 General Plan Planning Areas, `la-regions`. ID `LA-REGION-` plus `AREA_NUM`; name `AREA_NAME` without " Planning Area". Clipped to the land union of the statistical areas below, which removes piers and marina edges. |
+| `la-county-csa` | `la-county-csa.geojson` from [Countywide Statistical Areas](https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/Political_Boundaries/MapServer/23/query?where=1%3D1&outFields=*&outSR=4326&f=geojson) ([item](https://www.arcgis.com/home/item.html?id=637e4ac2619a46db8dfcfd5cd63a21f4)) | February 2026 | 374 records; keep the 355 with `Feat_Type == "Land"` (water, pier and breakwater records are dropped). Names are in `LABEL`. |
+
+## `la-learning-areas`: LA neighborhoods practice map
+
+`la-neighborhoods-focused` has 57 areas, listed with their `LABEL` members and parent region in [la-learning-areas.json](la-learning-areas.json). Every CSA land record is used exactly once, except Unincorporated - San Clemente Island, which is left out of both LA maps: the Navy island lies about 100 km offshore and would double the map's height. Each area is the `unary_union` of its members.
+
+- **Neighborhoods and cities:** City of LA neighborhoods (for example Hollywood, Silver Lake, Venice) and separate cities (Santa Monica, Beverly Hills, Pasadena, Compton) keep the County's boundaries. Display names drop the `Los Angeles - `, `City of ` and `Unincorporated - ` prefixes; "Silverlake" is shown as Silver Lake.
+- **Practice areas:** larger groups such as South LA (other areas), Gateway Cities and Antelope Valley combine several records. Groups may mix City of LA and unincorporated records where learners see one place (for example Baldwin Hills & Crenshaw).
+- **Contiguity fixes:** East Hollywood, Little Armenia and Thai Town join Hollywood; West Adams, Jefferson Park and Adams-Normandie join USC & Exposition Park; Beverly Crest and Franklin Canyon join Bel Air; Del Rey joins Venice; Signal Hill and the unincorporated Long Beach pocket join Long Beach; La Rambla joins San Pedro; Carson, West Carson and Rancho Dominguez form Carson; Altadena and La Cañada Flintridge with La Crescenta-Montrose are separate areas. Without these moves, those records would form detached parts of other groups.
+
+The `region` property names each area's Planning Area by largest share, as a hint; the County's Planning Areas do not nest the statistical areas exactly. Practice-area boundaries follow the statistical areas, which the County describes as not designed to represent communities perfectly. Note that the Planning Areas put Hollywood in Westside and Compton in Metro.
+
+## Census Bureau cartographic boundaries (Bay Area)
+
+U.S. Census Bureau [2025 cartographic boundary files](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2025.html), 1:500,000, NAD83 longitude and latitude, retrieved on 2026-12-03. Public domain (U.S. government work).
+
+| Source ID | Snapshot | Output and selection |
+| --- | --- | --- |
+| `census-cb-2025` | [cb_2025_us_county_500k.zip](https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_county_500k.zip) | The nine ABAG counties (`STATEFP` 06; Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano, Sonoma), `bay-area-counties`. ID `BAY-COUNTY-` plus `GEOID`. The San Francisco polygon also supplies the shoreline of the San Francisco map and Alcatraz. |
+| `census-cb-2025` | [cb_2025_06_place_500k.zip](https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_06_place_500k.zip) | California places; the 16 named in [bay-area-learning-areas.json](bay-area-learning-areas.json) by `GEOID`, each clipped to its county. |
+
+The cartographic files are generalised: the coastline and the open bay are clipped, but some inland water is not, and waterfront features such as piers can fall just outside a polygon.
+
+## `bay-area-learning-areas`: Bay Area cities practice map
+
+`bay-area-cities` has 25 areas ([bay-area-learning-areas.json](bay-area-learning-areas.json)): 16 cities and census-designated places (Oakland, Berkeley, Alameda, Fremont, San Jose, Palo Alto, Stanford, Mountain View, Cupertino, Sunnyvale, Santa Clara, Menlo Park, Redwood City, Sausalito, Mill Valley, Tiburon), San Francisco as one area, "(other areas)" for the rest of Alameda, Santa Clara, San Mateo and Marin counties, and Contra Costa, Napa, Sonoma and Solano as whole counties. An "(other areas)" group is its county minus the named places, so it can have detached parts (for example Newark, Piedmont and East Palo Alto). Its parts under 1 km², mostly unincorporated county islands and slivers between the generalised outlines, join the named place they share the longest border with.
+
+## DataSF: SF Find Neighborhoods
+
+`sf-find-neighborhoods.geojson`: [SF Find Neighborhoods](https://data.sfgov.org/d/gfpk-269f) (dataset `gfpk-269f`), City and County of San Francisco, Planning Department; boundaries defined in 2006 by the Mayor's Office of Neighborhood Services and described as approximate. 117 records, name in `name`. Retrieved 2026-12-03. Licence: [Open Data Commons PDDL 1.0](https://opendatacommons.org/licenses/pddl/1-0/) through the [DataSF terms of use](https://sf.gov/reports/april-2017/datasf-terms-use); the portal's "public domain (U.S. Government Works)" label does not apply to a city.
+
+## `sf-learning-areas`: San Francisco practice map
+
+`sf-neighborhoods-focused` has 30 areas ([sf-learning-areas.json](sf-learning-areas.json)). Each of the 117 records is used exactly once. Groups such as Southern San Francisco and Twin Peaks & West of Twin Peaks are learning groups, not official neighborhoods. Alcatraz is in no record: it is the part of the Census San Francisco county land inside a small box around the island. The Farallon Islands are not on this map.
+
+All areas and the Census shoreline are noded together with `polygonize`, so neighbours share identical edges. A land face goes to the first area that covers it; land gaps under 5,000 m² (slivers between records and along the shore) go to the area with the longest shared border; larger uncovered land stays water.
+
 ## Decorative US SVG
 
 See [assets/SOURCE.md](../assets/SOURCE.md). This CC0 reference is separate from the geographic datasets. Neither its declared projection name nor its state IDs provides a verified screen-to-geography transform. The native app renders and hit-tests GeoJSON; it does not render this SVG.
@@ -92,6 +136,7 @@ See [assets/SOURCE.md](../assets/SOURCE.md). This CC0 reference is separate from
 - **US city population:** [Census Vintage 2025 ranking workbook](https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx), saved as `census-us-cities-2025.xlsx`. Use ranks 1–50 and the 2025-07-01 column. Preserve the geographic-area definition, including consolidated-government balances. This set includes Washington, DC. Population estimates may be revised in later vintages.
 - **German city population:** [Destatis city visualization](https://service.destatis.de/DE/barchart_race/BarChartRace500k_Berlin_1955-2024.html) and its [published CSV](https://service.destatis.de/DE/barchart_race/data/staedte1b15de1955b2024.csv), saved as `destatis-cities-2024.csv`. Sort the 2024 column descending and select 10. Date: 2024-12-31; municipal boundaries and 2022-census-based figures. These are not local population-register counts. The current Destatis city-size page also reports 2024-12-31. Reuse requires the source note "Statistisches Bundesamt (Destatis)" under [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0); the app, the website and NOTICE.md give it with links to the dataset and the license text, and say that Atlas selected the ten largest.
 - **New York City sights:** `data/learning/nyc-sights.json` lists 56 sights, squares, bridges, parks and islands, each tied to one Wikidata entity. Coordinates use `P625` from two Wikidata `wbgetentities` API snapshots retrieved on 2026-11-25 (`place-queries/nyc-sights-1.json.gz` and `nyc-sights-2.json.gz`). Streets, parks and islands use the source reference point. The list is curated for learning, not a popularity ranking.
+- **Los Angeles, San Francisco and Bay Area sights:** `data/learning/la-sights.json` (55), `sf-sights.json` (46) and `bay-area-sights.json` (44), each sight tied to one Wikidata entity through its English Wikipedia title. Coordinates use `P625` from Wikidata `wbgetentities` API snapshots retrieved on 2026-12-03 (`place-queries/la-sights-1.json.gz`, `la-sights-2.json.gz`, `sf-sights-1.json.gz`, `bay-area-sights-1.json.gz`). Both LA maps share the LA list, both Bay Area maps share the Bay Area list, and the San Francisco map has its own. Some sights sit just off the land polygons (piers, bridges, lighthouses); Beat the clock scores by distance, so that does not matter.
 - **City and landmark coordinates:** pinned Wikidata API/EntityData snapshots. Curated records identify exact Wikidata entities and expected country/state. Place identity and coordinate/state proximity are validated. Do not infer locations from display pixels. Broad parks use the source reference coordinate, not a claimed entrance. The 50 US and 20 German landmarks are curated for learning and geographic variety, not an objective top-visitor ranking.
 
 `compile_learning.py` rebuilds all facts from these local snapshots and curation files. `learning-checksums.json` locks every input and flag image. Compilation performs no network requests. Per-record source links remain in `content/learning.json`; the app exposes them in Browse facts.

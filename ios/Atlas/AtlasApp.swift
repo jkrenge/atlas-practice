@@ -16,6 +16,10 @@ struct AtlasApp: App {
             LibraryScreen()
                 .updatePrompt()
                 .environment(progress)
+                // Progress from before sign-in, or from before achievements existed, counts once signed in.
+                .onChange(of: GameCenter.shared.isSignedIn, initial: true) { _, _ in
+                    GameCenter.shared.report(Achievement.earned(from: progress))
+                }
                 .tint(.atlasBlue)
                 .preferredColorScheme(.light)
         }
@@ -64,7 +68,8 @@ struct LibraryScreen: View {
                         }
                         VStack(alignment: .leading, spacing: 12) {
                             AtlasSectionHeader(title: "Maps", detail: "No signal needed")
-                            MapGrid(packs: packs.filter { !$0.isNYC }, content: content, city: packs.filter(\.isNYC))
+                            MapGrid(packs: packs.filter { AtlasCity.of($0) == nil }, content: content, cities: AtlasCity.all.map { city in
+                                (city, packs.filter { AtlasCity.of($0)?.id == city.id }) })
                         }
                     }
                     if loadError != nil || !packs.isEmpty { // Not while loading: it would jump down afterwards.
@@ -178,8 +183,8 @@ private struct MapGrid: View {
     let packs: [MapPack]
     let content: LearningContent?
     var title: (MapPack) -> String? = { _ in nil }
-    /// New York City's maps, shown as one card that opens the city page.
-    var city: [MapPack] = []
+    /// Each city's maps, shown as one card that opens the city page.
+    var cities: [(city: AtlasCity, packs: [MapPack])] = []
     @Environment(ProgressStore.self) private var progress
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -195,15 +200,17 @@ private struct MapGrid: View {
                 .buttonStyle(AtlasPressStyle())
                 .accessibilityIdentifier("map-\(pack.id)")
             }
-            if let boroughs = city.first {
-                NavigationLink {
-                    if let content { CityScreen(packs: city, content: content) }
-                } label: {
-                    LibraryMapLabel(pack: boroughs, record: city.map { progress.summary(for: $0.id) }.reduce(PracticeRecord(), +),
-                                    title: "New York City", detail: "\(city.count) maps")
+            ForEach(cities, id: \.city.id) { entry in
+                if let first = entry.packs.first {
+                    NavigationLink {
+                        if let content { CityScreen(city: entry.city, packs: entry.packs, content: content) }
+                    } label: {
+                        LibraryMapLabel(pack: first, record: entry.packs.map { progress.summary(for: $0.id) }.reduce(PracticeRecord(), +),
+                                        title: entry.city.name, detail: "\(entry.packs.count) maps")
+                    }
+                    .buttonStyle(AtlasPressStyle())
+                    .accessibilityIdentifier("map-\(entry.city.id)")
                 }
-                .buttonStyle(AtlasPressStyle())
-                .accessibilityIdentifier("map-nyc")
             }
         }
     }
@@ -248,27 +255,50 @@ private struct LibraryMapLabel: View {
     private var count: String { detail ?? pack.countLabel }
 }
 
-/// New York City: the boroughs and the neighborhoods, as two maps one level below the home screen.
+/// A city's maps, one level below the home screen: the big divisions first, then the neighborhoods.
+struct AtlasCity {
+    let id: String
+    let name: String
+    let intro: String
+    /// Map IDs in order, with the short title each card gets on the city page.
+    let maps: KeyValuePairs<String, String>
+
+    static let all = [
+        AtlasCity(id: "nyc", name: "New York City",
+                  intro: "Two maps of the city. Start with the five boroughs, then zoom in on the neighborhoods.",
+                  maps: ["nyc-boroughs": "Boroughs", "nyc-neighborhoods-focused": "Neighborhoods"]),
+        AtlasCity(id: "la", name: "Los Angeles",
+                  intro: "Two maps of LA County. Start with the eleven regions, then zoom in on the neighborhoods and cities.",
+                  maps: ["la-regions": "Regions", "la-neighborhoods-focused": "Neighborhoods"]),
+        AtlasCity(id: "bay-area", name: "Bay Area",
+                  intro: "Three maps. Start with the nine counties, then the cities around the bay, then San Francisco itself.",
+                  maps: ["bay-area-counties": "Counties", "bay-area-cities": "Cities", "sf-neighborhoods-focused": "San Francisco"]),
+    ]
+    static func of(_ pack: MapPack) -> AtlasCity? { all.first { $0.maps.contains { $0.key == pack.id } } }
+    func title(_ pack: MapPack) -> String? { maps.first { $0.key == pack.id }?.value }
+}
+
 struct CityScreen: View {
+    let city: AtlasCity
     let packs: [MapPack]
     let content: LearningContent
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text("Two maps of the city. Start with the five boroughs, then zoom in on the neighborhoods.")
+                Text(city.intro)
                     .font(.callout.monospaced()).foregroundStyle(Color.atlasInk)
                     .labelTape()
-                MapGrid(packs: packs, content: content) { $0.id == "nyc-boroughs" ? "Boroughs" : "Neighborhoods" }
+                MapGrid(packs: packs, content: content, title: city.title)
             }
             .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 32)
             .frame(maxWidth: 700, alignment: .leading).frame(maxWidth: .infinity)
         }
         .atlasParallax()
         // Wider than each map's own view, so opening one zooms in on the city.
-        .atlasScreen(AtlasCamera.pack("nyc").nudged(zoom: 0.6))
+        .atlasScreen(AtlasCamera.pack(packs.first?.id ?? city.id).nudged(zoom: 0.6))
         .foregroundStyle(Color.atlasInk)
-        .navigationTitle("New York City").navigationBarTitleDisplayMode(.large)
+        .navigationTitle(city.name).navigationBarTitleDisplayMode(.large)
     }
 }
 
@@ -315,9 +345,8 @@ struct PackScreen: View {
                 modeSection("On the map", modes: modes.filter { $0.usesMap && !$0.isLocation && $0 != .find })
                 modeSection("Names & facts", modes: modes.filter { !$0.usesMap })
                 modeSection("Place a pin", modes: modes.filter { $0.isLocation && $0 != .challenge })
-                if pack.id == "nyc-neighborhoods-focused" {
-                    Text("53 areas: 38 in Manhattan and 15 across the other boroughs. The larger groups are practice areas. Neighborhood boundaries are approximate.")
-                        .font(.footnote.monospaced()).foregroundStyle(Color.atlasInk).labelTape()
+                if let footnote = pack.footnote {
+                    Text(footnote).font(.footnote.monospaced()).foregroundStyle(Color.atlasInk).labelTape()
                 }
             }
             .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 32)
@@ -471,7 +500,21 @@ extension PracticeMode {
 
 extension MapPack {
     var displayName: String { id == "nyc-boroughs" ? "NYC boroughs" : manifest.name }
-    var isNYC: Bool { id.hasPrefix("nyc-") }
+    /// Beat the clock places: each city shares one list across its maps; San Francisco has its own.
+    var challengeKey: String { id.hasPrefix("sf-") ? "sf" : AtlasCity.of(self)?.id ?? id }
+    var footnote: String? {
+        switch id {
+        case "nyc-neighborhoods-focused":
+            "53 areas: 38 in Manhattan and 15 across the other boroughs. The larger groups are practice areas. Neighborhood boundaries are approximate."
+        case "la-neighborhoods-focused":
+            "57 areas across LA County: neighborhoods of the City of Los Angeles, separate cities such as Santa Monica and Pasadena, and larger practice areas. Boundaries follow the County's statistical areas."
+        case "bay-area-cities":
+            "16 cities and San Francisco, the rest of Alameda, Santa Clara, San Mateo and Marin counties, and four whole counties. County pockets under 1 km² count as the city around them."
+        case "sf-neighborhoods-focused":
+            "30 areas. The larger groups are practice areas. Neighborhood boundaries are approximate."
+        default: nil
+        }
+    }
     /// "50 states", "53 areas".
     var countLabel: String { "\(areas.count) \(manifest.areaTypePlural)" }
     /// Challenge scoring: a miss this far out scores nothing, and a tenth of it counts as on target.
@@ -480,6 +523,9 @@ extension MapPack {
         case "world-countries": 3000
         case "us-states": 1000
         case "germany-states": 300
+        case "bay-area-counties", "bay-area-cities": 25
+        case "la-regions", "la-neighborhoods-focused": 15
+        case "sf-neighborhoods-focused": 3
         default: 10 // New York City
         }
     }
@@ -773,6 +819,7 @@ struct PracticeScreen: View {
             guard complete else { return }
             progress.save(session, map: pack.id)
             if session.mode == .challenge { GameCenter.shared.submit(session.score, map: pack.id) }
+            GameCenter.shared.report(Achievement.earned(from: progress).union(Achievement.earned(by: session, map: pack.id)))
             Usage.track("practice_finished", [
                 "map": pack.id, "mode": session.mode.rawValue,
                 "correct": session.firstAttemptCorrect, "total": session.primaryCount])
@@ -1659,12 +1706,24 @@ struct SourcesScreen: View {
                 Link("Neighborhood catalog and attribution", destination: URL(string: "https://data.dathere.com/dataset/nyc-neighborhoods")!)
                 Link("Open Data Commons Attribution License", destination: URL(string: "https://opendatacommons.org/licenses/by/1-0/")!)
             }
+            AtlasListSection("Los Angeles") {
+                Text("Regions: the eleven Planning Areas of the LA County General Plan, Department of Regional Planning, clipped to County land.")
+                Text("Neighborhoods: 57 areas built from the County's Countywide Statistical Areas (February 2026): City of Los Angeles neighborhoods, separate cities, and unincorporated communities. Larger groups are practice areas; Long Beach includes Signal Hill. San Clemente Island is left out of both maps.")
+                Text("County of Los Angeles, Enterprise GIS Repository, accessed 2026-12-03, under the LA County eGIS Terms of Use. Provided as is; no endorsement by the County.")
+                Link("LA County eGIS Terms of Use", destination: URL(string: "https://egis-lacounty.hub.arcgis.com/pages/terms-of-use")!)
+            }
+            AtlasListSection("San Francisco Bay Area") {
+                Text("Counties and cities: U.S. Census Bureau, 2025 cartographic boundary files (counties and California places, 1:500,000). Public domain. The nine counties of the Association of Bay Area Governments.")
+                Text("San Francisco neighborhoods: DataSF, SF Find Neighborhoods, Open Data Commons Public Domain Dedication and License (PDDL) 1.0. Grouped into 30 practice areas and clipped to the Census shoreline; Alcatraz is cut from the Census county land. Neighborhood boundaries are approximate.")
+                Link("DataSF: SF Find Neighborhoods", destination: URL(string: "https://data.sfgov.org/d/gfpk-269f")!)
+                Link("Census cartographic boundary files", destination: URL(string: "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2025.html")!)
+            }
             AtlasListSection("Facts, flags, cities, and sights") {
                 Text("State capitals, US state nicknames, and geographic points: Wikidata, CC0. Flags: Wikimedia Commons, with file-specific credits in Browse facts. German state names and slogans link to their own sources there.")
                 Text("US city populations: U.S. Census Bureau, Vintage 2025 estimates for July 1, 2025.")
                 Text("German city populations: Statistisches Bundesamt (Destatis), as of December 31, 2024; the ten largest were selected by Atlas. Datenlizenz Deutschland – Namensnennung – Version 2.0.")
                 Text("The figures use city or municipal boundaries, not metro areas.")
-                Text("Beat the clock: on the World map, 148 major cities from Natural Earth populated places, version 5.1.2, public domain. In New York City, 56 curated sights with coordinates from Wikidata, CC0. On the US and German maps, the cities and landmarks listed here.")
+                Text("Beat the clock: on the World map, 148 major cities from Natural Earth populated places, version 5.1.2, public domain. In New York City, Los Angeles, San Francisco and the Bay Area, 56, 55, 46 and 44 curated sights with coordinates from Wikidata, CC0. On the US and German maps, the cities and landmarks listed here.")
                 Text("Landmarks are a curated collection of 50 US and 20 German sights. Large parks use the source reference point. Each detail page links to its source.")
                 Link("US Census population tables", destination: URL(string: "https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html")!)
                 Link("Destatis city populations", destination: URL(string: "https://service.destatis.de/DE/barchart_race/BarChartRace500k_Berlin_1955-2024.html")!)

@@ -46,5 +46,45 @@
     "reducedBytes": 1797348,
     "maxAreaChange": 0.01,
     "maxIntervalMeters": 12000
+  },
+  "la-regions": {
+    "originalPoints": 97278,
+    "reducedPoints": 1911,
+    "originalBytes": 3707022,
+    "reducedBytes": 62453,
+    "maxAreaChange": 0.01,
+    "maxIntervalMeters": 150
+  },
+  "la-neighborhoods-focused": {
+    "originalPoints": 126058,
+    "reducedPoints": 6655,
+    "originalBytes": 5072299,
+    "reducedBytes": 234427,
+    "maxAreaChange": 0.01,
+    "maxIntervalMeters": 80
+  },
+  "bay-area-counties": {
+    "originalPoints": 5166,
+    "reducedPoints": 1705,
+    "originalBytes": 128031,
+    "reducedBytes": 42118,
+    "maxAreaChange": 0.01,
+    "maxIntervalMeters": 150
+  },
+  "bay-area-cities": {
+    "originalPoints": 10734,
+    "reducedPoints": 5909,
+    "originalBytes": 263931,
+    "reducedBytes": 145930,
+    "maxAreaChange": 0.01,
+    "maxIntervalMeters": 100
+  },
+  "sf-neighborhoods-focused": {
+    "originalPoints": 3320,
+    "reducedPoints": 903,
+    "originalBytes": 140567,
+    "reducedBytes": 35976,
+    "maxAreaChange": 0.01,
+    "maxIntervalMeters": 20
   }
 }

@@ -66,7 +66,10 @@ def main():
     check(states['US-MN']['flagAsset'] != states['US-UT']['flagAsset'], 'Flags reused incorrectly')
     # Timed-challenge places: (west, south, east, north) limits and one known point per list.
     for key, count, box, known in [('world-countries', 148, (-180, -60, 180, 75), ('Paris, France', 2.35, 48.86)),
-                                   ('nyc', 56, (-74.3, 40.45, -73.7, 40.95), ('Times Square', -73.9858, 40.7575))]:
+                                   ('nyc', 56, (-74.3, 40.45, -73.7, 40.95), ('Times Square', -73.9858, 40.7575)),
+                                   ('la', 55, (-118.95, 33.3, -117.6, 34.85), ('Hollywood Sign', -118.3217, 34.1341)),
+                                   ('sf', 46, (-122.52, 37.70, -122.35, 37.835), ('Coit Tower', -122.4058, 37.8024)),
+                                   ('bay-area', 44, (-123.6, 36.9, -121.2, 38.9), ('Stanford University', -122.17, 37.43))]:
         rows = data['challenge'][key]
         check(len(rows) == len({r['id'] for r in rows}) == len({r['name'] for r in rows}) == count, f'{key}: challenge inventory')
         for row in rows:
@@ -75,7 +78,7 @@ def main():
         point = next(r for r in rows if r['name'] == known[0])['coordinate']
         check(abs(point['longitude'] - known[1]) < 0.05 and abs(point['latitude'] - known[2]) < 0.05, f'{key}: known point moved')
     print('PASS: 66 state capitals/names/flags, 60 ranked city populations, 70 landmarks, 196 geographic points, '
-          '148 world and 56 New York challenge places, image headers and source hashes.')
+          '148 world, 56 New York, 55 Los Angeles, 46 San Francisco and 44 Bay Area challenge places, image headers and source hashes.')
 
 
 if __name__ == '__main__':

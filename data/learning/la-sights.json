@@ -1,0 +1,332 @@
+[
+  {
+    "id": "la-sight-hollywood-sign",
+    "name": "Hollywood Sign",
+    "wiki": "Hollywood Sign",
+    "qid": "Q180376"
+  },
+  {
+    "id": "la-sight-griffith-observatory",
+    "name": "Griffith Observatory",
+    "wiki": "Griffith Observatory",
+    "qid": "Q575901"
+  },
+  {
+    "id": "la-sight-hollywood-walk-of-fame",
+    "name": "Hollywood Walk of Fame",
+    "wiki": "Hollywood Walk of Fame",
+    "qid": "Q71719"
+  },
+  {
+    "id": "la-sight-tcl-chinese-theatre",
+    "name": "TCL Chinese Theatre",
+    "wiki": "Grauman's Chinese Theatre",
+    "qid": "Q1122565"
+  },
+  {
+    "id": "la-sight-dolby-theatre",
+    "name": "Dolby Theatre",
+    "wiki": "Dolby Theatre",
+    "qid": "Q180615"
+  },
+  {
+    "id": "la-sight-capitol-records-building",
+    "name": "Capitol Records Building",
+    "wiki": "Capitol Records Building",
+    "qid": "Q2937482"
+  },
+  {
+    "id": "la-sight-hollywood-bowl",
+    "name": "Hollywood Bowl",
+    "wiki": "Hollywood Bowl",
+    "qid": "Q976218"
+  },
+  {
+    "id": "la-sight-hollywood-forever-cemetery",
+    "name": "Hollywood Forever Cemetery",
+    "wiki": "Hollywood Forever Cemetery",
+    "qid": "Q1624932"
+  },
+  {
+    "id": "la-sight-runyon-canyon-park",
+    "name": "Runyon Canyon Park",
+    "wiki": "Runyon Canyon Park",
+    "qid": "Q7380156"
+  },
+  {
+    "id": "la-sight-chateau-marmont",
+    "name": "Chateau Marmont",
+    "wiki": "Chateau Marmont",
+    "qid": "Q741123"
+  },
+  {
+    "id": "la-sight-whisky-a-go-go",
+    "name": "Whisky a Go Go",
+    "wiki": "Whisky a Go Go",
+    "qid": "Q1277567"
+  },
+  {
+    "id": "la-sight-rodeo-drive",
+    "name": "Rodeo Drive",
+    "wiki": "Rodeo Drive",
+    "qid": "Q1156726"
+  },
+  {
+    "id": "la-sight-the-beverly-hills-hotel",
+    "name": "The Beverly Hills Hotel",
+    "wiki": "The Beverly Hills Hotel",
+    "qid": "Q2021533"
+  },
+  {
+    "id": "la-sight-getty-center",
+    "name": "Getty Center",
+    "wiki": "Getty Center",
+    "qid": "Q29247"
+  },
+  {
+    "id": "la-sight-getty-villa",
+    "name": "Getty Villa",
+    "wiki": "Getty Villa",
+    "qid": "Q180401"
+  },
+  {
+    "id": "la-sight-lacma",
+    "name": "LACMA",
+    "wiki": "Los Angeles County Museum of Art",
+    "qid": "Q1641836"
+  },
+  {
+    "id": "la-sight-la-brea-tar-pits",
+    "name": "La Brea Tar Pits",
+    "wiki": "La Brea Tar Pits",
+    "qid": "Q1147168"
+  },
+  {
+    "id": "la-sight-petersen-automotive-museum",
+    "name": "Petersen Automotive Museum",
+    "wiki": "Petersen Automotive Museum",
+    "qid": "Q2358105"
+  },
+  {
+    "id": "la-sight-farmers-market",
+    "name": "Farmers Market",
+    "wiki": "Original Farmers Market",
+    "qid": "Q5435793"
+  },
+  {
+    "id": "la-sight-santa-monica-pier",
+    "name": "Santa Monica Pier",
+    "wiki": "Santa Monica Pier",
+    "qid": "Q595439"
+  },
+  {
+    "id": "la-sight-venice-canals",
+    "name": "Venice Canals",
+    "wiki": "Venice Canal Historic District",
+    "qid": "Q7919977"
+  },
+  {
+    "id": "la-sight-ucla",
+    "name": "UCLA",
+    "wiki": "University of California, Los Angeles",
+    "qid": "Q174710"
+  },
+  {
+    "id": "la-sight-lax",
+    "name": "LAX",
+    "wiki": "Los Angeles International Airport",
+    "qid": "Q8731"
+  },
+  {
+    "id": "la-sight-sofi-stadium",
+    "name": "SoFi Stadium",
+    "wiki": "SoFi Stadium",
+    "qid": "Q19520501"
+  },
+  {
+    "id": "la-sight-kia-forum",
+    "name": "Kia Forum",
+    "wiki": "Kia Forum",
+    "qid": "Q639129"
+  },
+  {
+    "id": "la-sight-randy-s-donuts",
+    "name": "Randy's Donuts",
+    "wiki": "Randy's Donuts",
+    "qid": "Q2130840"
+  },
+  {
+    "id": "la-sight-dodger-stadium",
+    "name": "Dodger Stadium",
+    "wiki": "Dodger Stadium",
+    "qid": "Q247420"
+  },
+  {
+    "id": "la-sight-crypto-com-arena",
+    "name": "Crypto.com Arena",
+    "wiki": "Crypto.com Arena",
+    "qid": "Q186080"
+  },
+  {
+    "id": "la-sight-walt-disney-concert-hall",
+    "name": "Walt Disney Concert Hall",
+    "wiki": "Walt Disney Concert Hall",
+    "qid": "Q474326"
+  },
+  {
+    "id": "la-sight-the-broad",
+    "name": "The Broad",
+    "wiki": "The Broad",
+    "qid": "Q17060100"
+  },
+  {
+    "id": "la-sight-union-station",
+    "name": "Union Station",
+    "wiki": "Los Angeles Union Station",
+    "qid": "Q198019"
+  },
+  {
+    "id": "la-sight-los-angeles-city-hall",
+    "name": "Los Angeles City Hall",
+    "wiki": "Los Angeles City Hall",
+    "qid": "Q368489"
+  },
+  {
+    "id": "la-sight-olvera-street",
+    "name": "Olvera Street",
+    "wiki": "Olvera Street",
+    "qid": "Q784575"
+  },
+  {
+    "id": "la-sight-grand-central-market",
+    "name": "Grand Central Market",
+    "wiki": "Grand Central Market",
+    "qid": "Q136955229"
+  },
+  {
+    "id": "la-sight-bradbury-building",
+    "name": "Bradbury Building",
+    "wiki": "Bradbury Building",
+    "qid": "Q495106"
+  },
+  {
+    "id": "la-sight-los-angeles-memorial-coliseum",
+    "name": "Los Angeles Memorial Coliseum",
+    "wiki": "Los Angeles Memorial Coliseum",
+    "qid": "Q849784"
+  },
+  {
+    "id": "la-sight-natural-history-museum",
+    "name": "Natural History Museum",
+    "wiki": "Natural History Museum of Los Angeles County",
+    "qid": "Q2502709"
+  },
+  {
+    "id": "la-sight-usc",
+    "name": "USC",
+    "wiki": "University of Southern California",
+    "qid": "Q4614"
+  },
+  {
+    "id": "la-sight-watts-towers",
+    "name": "Watts Towers",
+    "wiki": "Watts Towers",
+    "qid": "Q445256"
+  },
+  {
+    "id": "la-sight-greek-theatre",
+    "name": "Greek Theatre",
+    "wiki": "Greek Theatre (Los Angeles)",
+    "qid": "Q5601897"
+  },
+  {
+    "id": "la-sight-los-angeles-zoo",
+    "name": "Los Angeles Zoo",
+    "wiki": "Los Angeles Zoo",
+    "qid": "Q1370924"
+  },
+  {
+    "id": "la-sight-universal-studios-hollywood",
+    "name": "Universal Studios Hollywood",
+    "wiki": "Universal Studios Hollywood",
+    "qid": "Q1337576"
+  },
+  {
+    "id": "la-sight-warner-bros-studios",
+    "name": "Warner Bros. Studios",
+    "wiki": "Warner Bros. Studios Burbank",
+    "qid": "Q16683162"
+  },
+  {
+    "id": "la-sight-hollywood-burbank-airport",
+    "name": "Hollywood Burbank Airport",
+    "wiki": "Hollywood Burbank Airport",
+    "qid": "Q598817"
+  },
+  {
+    "id": "la-sight-rose-bowl",
+    "name": "Rose Bowl",
+    "wiki": "Rose Bowl (stadium)",
+    "qid": "Q582280"
+  },
+  {
+    "id": "la-sight-caltech",
+    "name": "Caltech",
+    "wiki": "California Institute of Technology",
+    "qid": "Q161562"
+  },
+  {
+    "id": "la-sight-the-huntington",
+    "name": "The Huntington",
+    "wiki": "Huntington Library",
+    "qid": "Q1400558"
+  },
+  {
+    "id": "la-sight-mission-san-gabriel",
+    "name": "Mission San Gabriel",
+    "wiki": "Mission San Gabriel Arcángel",
+    "qid": "Q1939046"
+  },
+  {
+    "id": "la-sight-mount-wilson-observatory",
+    "name": "Mount Wilson Observatory",
+    "wiki": "Mount Wilson Observatory",
+    "qid": "Q466863"
+  },
+  {
+    "id": "la-sight-aquarium-of-the-pacific",
+    "name": "Aquarium of the Pacific",
+    "wiki": "Aquarium of the Pacific",
+    "qid": "Q4782759"
+  },
+  {
+    "id": "la-sight-point-fermin-light",
+    "name": "Point Fermin Light",
+    "wiki": "Point Fermin Light",
+    "qid": "Q7208023"
+  },
+  {
+    "id": "la-sight-pepperdine-university",
+    "name": "Pepperdine University",
+    "wiki": "Pepperdine University",
+    "qid": "Q117876"
+  },
+  {
+    "id": "la-sight-six-flags-magic-mountain",
+    "name": "Six Flags Magic Mountain",
+    "wiki": "Six Flags Magic Mountain",
+    "qid": "Q1515080"
+  },
+  {
+    "id": "la-sight-vasquez-rocks",
+    "name": "Vasquez Rocks",
+    "wiki": "Vasquez Rocks",
+    "qid": "Q3554948"
+  },
+  {
+    "id": "la-sight-catalina-casino",
+    "name": "Catalina Casino",
+    "wiki": "Catalina Casino",
+    "qid": "Q5051257"
+  }
+]

@@ -1,0 +1,278 @@
+[
+  {
+    "id": "sf-sight-golden-gate-bridge",
+    "name": "Golden Gate Bridge",
+    "wiki": "Golden Gate Bridge",
+    "qid": "Q44440"
+  },
+  {
+    "id": "sf-sight-alcatraz",
+    "name": "Alcatraz",
+    "wiki": "Alcatraz Island",
+    "qid": "Q131354"
+  },
+  {
+    "id": "sf-sight-pier-39",
+    "name": "Pier 39",
+    "wiki": "Pier 39",
+    "qid": "Q1856083"
+  },
+  {
+    "id": "sf-sight-ghirardelli-square",
+    "name": "Ghirardelli Square",
+    "wiki": "Ghirardelli Square",
+    "qid": "Q5556730"
+  },
+  {
+    "id": "sf-sight-lombard-street",
+    "name": "Lombard Street",
+    "wiki": "Lombard Street (San Francisco)",
+    "qid": "Q930276"
+  },
+  {
+    "id": "sf-sight-coit-tower",
+    "name": "Coit Tower",
+    "wiki": "Coit Tower",
+    "qid": "Q1107297"
+  },
+  {
+    "id": "sf-sight-transamerica-pyramid",
+    "name": "Transamerica Pyramid",
+    "wiki": "Transamerica Pyramid",
+    "qid": "Q216865"
+  },
+  {
+    "id": "sf-sight-salesforce-tower",
+    "name": "Salesforce Tower",
+    "wiki": "Salesforce Tower",
+    "qid": "Q14684154"
+  },
+  {
+    "id": "sf-sight-ferry-building",
+    "name": "Ferry Building",
+    "wiki": "San Francisco Ferry Building",
+    "qid": "Q1408117"
+  },
+  {
+    "id": "sf-sight-union-square",
+    "name": "Union Square",
+    "wiki": "Union Square, San Francisco",
+    "qid": "Q527972"
+  },
+  {
+    "id": "sf-sight-grace-cathedral",
+    "name": "Grace Cathedral",
+    "wiki": "Grace Cathedral, San Francisco",
+    "qid": "Q3082361"
+  },
+  {
+    "id": "sf-sight-alamo-square-painted-ladies",
+    "name": "Alamo Square (Painted Ladies)",
+    "wiki": "Alamo Square, San Francisco",
+    "qid": "Q1855438"
+  },
+  {
+    "id": "sf-sight-san-francisco-city-hall",
+    "name": "San Francisco City Hall",
+    "wiki": "San Francisco City Hall",
+    "qid": "Q1093944"
+  },
+  {
+    "id": "sf-sight-war-memorial-opera-house",
+    "name": "War Memorial Opera House",
+    "wiki": "War Memorial Opera House",
+    "qid": "Q2915772"
+  },
+  {
+    "id": "sf-sight-asian-art-museum",
+    "name": "Asian Art Museum",
+    "wiki": "Asian Art Museum (San Francisco)",
+    "qid": "Q727277"
+  },
+  {
+    "id": "sf-sight-oracle-park",
+    "name": "Oracle Park",
+    "wiki": "Oracle Park",
+    "qid": "Q298585"
+  },
+  {
+    "id": "sf-sight-chase-center",
+    "name": "Chase Center",
+    "wiki": "Chase Center",
+    "qid": "Q15262098"
+  },
+  {
+    "id": "sf-sight-sfmoma",
+    "name": "SFMOMA",
+    "wiki": "San Francisco Museum of Modern Art",
+    "qid": "Q913672"
+  },
+  {
+    "id": "sf-sight-yerba-buena-gardens",
+    "name": "Yerba Buena Gardens",
+    "wiki": "Yerba Buena Gardens",
+    "qid": "Q2600143"
+  },
+  {
+    "id": "sf-sight-palace-of-fine-arts",
+    "name": "Palace of Fine Arts",
+    "wiki": "Palace of Fine Arts",
+    "qid": "Q966263"
+  },
+  {
+    "id": "sf-sight-crissy-field",
+    "name": "Crissy Field",
+    "wiki": "Crissy Field",
+    "qid": "Q5186096"
+  },
+  {
+    "id": "sf-sight-fort-point",
+    "name": "Fort Point",
+    "wiki": "Fort Point National Historic Site",
+    "qid": "Q1438659"
+  },
+  {
+    "id": "sf-sight-golden-gate-park",
+    "name": "Golden Gate Park",
+    "wiki": "Golden Gate Park",
+    "qid": "Q635559"
+  },
+  {
+    "id": "sf-sight-california-academy-of-sciences",
+    "name": "California Academy of Sciences",
+    "wiki": "California Academy of Sciences",
+    "qid": "Q965731"
+  },
+  {
+    "id": "sf-sight-de-young-museum",
+    "name": "de Young Museum",
+    "wiki": "De Young Museum",
+    "qid": "Q1470276"
+  },
+  {
+    "id": "sf-sight-japanese-tea-garden",
+    "name": "Japanese Tea Garden",
+    "wiki": "Japanese Tea Garden (San Francisco)",
+    "qid": "Q3270367"
+  },
+  {
+    "id": "sf-sight-twin-peaks",
+    "name": "Twin Peaks",
+    "wiki": "Twin Peaks (San Francisco)",
+    "qid": "Q1344297"
+  },
+  {
+    "id": "sf-sight-sutro-baths",
+    "name": "Sutro Baths",
+    "wiki": "Sutro Baths",
+    "qid": "Q3505806"
+  },
+  {
+    "id": "sf-sight-cliff-house",
+    "name": "Cliff House",
+    "wiki": "Cliff House, San Francisco",
+    "qid": "Q863464"
+  },
+  {
+    "id": "sf-sight-legion-of-honor",
+    "name": "Legion of Honor",
+    "wiki": "Legion of Honor (museum)",
+    "qid": "Q2468251"
+  },
+  {
+    "id": "sf-sight-mission-dolores",
+    "name": "Mission Dolores",
+    "wiki": "Mission San Francisco de Asís",
+    "qid": "Q1000321"
+  },
+  {
+    "id": "sf-sight-mission-dolores-park",
+    "name": "Mission Dolores Park",
+    "wiki": "Mission Dolores Park",
+    "qid": "Q11519"
+  },
+  {
+    "id": "sf-sight-castro-theatre",
+    "name": "Castro Theatre",
+    "wiki": "Castro Theatre",
+    "qid": "Q2941518"
+  },
+  {
+    "id": "sf-sight-lands-end",
+    "name": "Lands End",
+    "wiki": "Lands End (San Francisco)",
+    "qid": "Q6484999"
+  },
+  {
+    "id": "sf-sight-ocean-beach",
+    "name": "Ocean Beach",
+    "wiki": "Ocean Beach, San Francisco",
+    "qid": "Q2350498"
+  },
+  {
+    "id": "sf-sight-san-francisco-zoo",
+    "name": "San Francisco Zoo",
+    "wiki": "San Francisco Zoo",
+    "qid": "Q1886334"
+  },
+  {
+    "id": "sf-sight-lake-merced",
+    "name": "Lake Merced",
+    "wiki": "Lake Merced",
+    "qid": "Q6476880"
+  },
+  {
+    "id": "sf-sight-exploratorium",
+    "name": "Exploratorium",
+    "wiki": "Exploratorium",
+    "qid": "Q206518"
+  },
+  {
+    "id": "sf-sight-sutro-tower",
+    "name": "Sutro Tower",
+    "wiki": "Sutro Tower",
+    "qid": "Q650097"
+  },
+  {
+    "id": "sf-sight-conservatory-of-flowers",
+    "name": "Conservatory of Flowers",
+    "wiki": "Conservatory of Flowers",
+    "qid": "Q5163145"
+  },
+  {
+    "id": "sf-sight-the-fillmore",
+    "name": "The Fillmore",
+    "wiki": "The Fillmore",
+    "qid": "Q1348537"
+  },
+  {
+    "id": "sf-sight-city-lights-bookstore",
+    "name": "City Lights Bookstore",
+    "wiki": "City Lights Bookstore",
+    "qid": "Q2394278"
+  },
+  {
+    "id": "sf-sight-washington-square",
+    "name": "Washington Square",
+    "wiki": "Washington Square (San Francisco)",
+    "qid": "Q7972206"
+  },
+  {
+    "id": "sf-sight-university-of-san-francisco",
+    "name": "University of San Francisco",
+    "wiki": "University of San Francisco",
+    "qid": "Q1887879"
+  },
+  {
+    "id": "sf-sight-stern-grove",
+    "name": "Stern Grove",
+    "wiki": "Sigmund Stern Recreation Grove",
+    "qid": "Q7512507"
+  },
+  {
+    "id": "sf-sight-treasure-island",
+    "name": "Treasure Island",
+    "wiki": "Treasure Island, San Francisco",
+    "qid": "Q778565"
+  }
+]

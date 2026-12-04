@@ -19,6 +19,9 @@ struct AtlasCamera: Equatable {
         case "us-states": AtlasCamera(longitude: -97, latitude: 38, span: 32)
         case "germany-states": AtlasCamera(longitude: 10.5, latitude: 51, span: 11)
         case "world-countries": AtlasCamera(longitude: 10, latitude: 25, span: 150)
+        case "la-regions", "la-neighborhoods-focused": AtlasCamera(longitude: -118.3, latitude: 34.1, span: 5)
+        case "bay-area-counties", "bay-area-cities": AtlasCamera(longitude: -122.2, latitude: 37.85, span: 6)
+        case "sf-neighborhoods-focused": AtlasCamera(longitude: -122.44, latitude: 37.77, span: 3)
         default: AtlasCamera(longitude: -73.9, latitude: 40.7, span: 4.5)
         }
     }

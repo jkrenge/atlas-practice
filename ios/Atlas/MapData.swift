@@ -25,7 +25,7 @@ struct MapManifest: Sendable, Decodable {
     let geometryAsset: String
     let areas: [Area]
     /// "states", "countries".
-    var areaTypePlural: String { areaType == "country" ? "countries" : areaType + "s" }
+    var areaTypePlural: String { ["country": "countries", "county": "counties"][areaType] ?? areaType + "s" }
 }
 
 struct Coordinate: Sendable, Equatable, Decodable {
@@ -98,7 +98,8 @@ enum MapLoadError: LocalizedError {
 struct MapLibrary {
     let root: URL
     let catalog: MapCatalog
-    static let starterIDs = ["us-states", "germany-states", "world-countries", "nyc-boroughs", "nyc-neighborhoods-focused"]
+    static let starterIDs = ["us-states", "germany-states", "world-countries", "nyc-boroughs", "nyc-neighborhoods-focused",
+                             "la-regions", "la-neighborhoods-focused", "bay-area-counties", "bay-area-cities", "sf-neighborhoods-focused"]
 
     init(bundle: Bundle = .main) throws {
         guard let root = bundle.resourceURL?.appendingPathComponent("maps", isDirectory: true) else {

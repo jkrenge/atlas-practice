@@ -10,7 +10,7 @@ from shapely.ops import unary_union
 from shapely.validation import explain_validity
 
 from compile_maps import ROOT, verify_sources, records
-from simplify_maps import LIMITS, MAX_AREA_CHANGE
+from simplify_maps import LIMITS, MAX_AREA_CHANGE, WATER_PROBES
 
 US_STATES = set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN '
                 'MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA '
@@ -21,10 +21,19 @@ EXPECTED_COUNTS = {
     'world-countries': 197, 'africa-countries': 52, 'asia-countries': 48,
     'europe-countries': 45, 'north-america-countries': 23,
     'south-america-countries': 12, 'oceania-countries': 14,
+    'la-regions': 11, 'la-neighborhoods-focused': 57, 'bay-area-counties': 9, 'bay-area-cities': 25,
+    'sf-neighborhoods-focused': 30,
 }
 GEOMETRY_COUNTS = {'nyc-neighborhoods-focused': 53, 'us-states': 51, 'germany-states': 16, 'nyc-boroughs': 5,
-                   'nyc-neighborhoods': 262, 'world-countries': 242}
-SOURCE_IDS = {'natural-earth-admin1-land', 'nyc-learning-areas', 'natural-earth-countries-land', 'nyc-boroughs', 'nyc-nta2020'}
+                   'nyc-neighborhoods': 262, 'world-countries': 242, 'la-regions': 11,
+                   'la-neighborhoods-focused': 57, 'bay-area-counties': 9, 'bay-area-cities': 25,
+                   'sf-neighborhoods-focused': 30}
+SOURCE_IDS = {'natural-earth-admin1-land', 'nyc-learning-areas', 'natural-earth-countries-land', 'nyc-boroughs', 'nyc-nta2020',
+              'la-county-drp-planning-areas', 'la-learning-areas', 'census-cb-2025', 'bay-area-learning-areas',
+              'sf-learning-areas'}
+# (west, south, east, north) for the city maps.
+REGION_BOUNDS = {'nyc-': (-74.3, 40.4, -73.6, 41), 'la-': (-118.95, 33.25, -117.6, 34.85),
+                 'bay-area-': (-123.65, 36.85, -121.2, 38.9), 'sf-': (-122.52, 37.70, -122.35, 37.835)}
 
 
 def check(condition, message):
@@ -183,6 +192,35 @@ def check_focused_neighborhoods(candidates):
     print('NYC: 38 Manhattan areas (Seaport hand-drawn from the Financial District) and 15 other areas; original membership and inland boundaries; official shorelines.')
 
 
+def check_city_areas():
+    """LA, San Francisco and Bay Area practice areas: each source record used once, geometry equals its members."""
+    def area_km2(geometry, latitude):
+        return geometry.area * 111.32 ** 2 * math.cos(math.radians(latitude))
+    csa = {f['properties']['LABEL']: make_valid(shape(f['geometry']))
+           for f in read(ROOT / 'data/sources/la-county-csa.geojson')['features'] if f['properties']['Feat_Type'] == 'Land'}
+    la = read(ROOT / 'maps/la-neighborhoods-focused/areas.geojson')['features']
+    used = [m for f in la for m in f['properties']['sourceAreaIDs']]
+    check(sorted(used + ['Unincorporated - San Clemente Island']) == sorted(csa), 'LA areas must use each CSA land record once')
+    for f in la:
+        expected = unary_union([csa[m] for m in f['properties']['sourceAreaIDs']])
+        check(area_km2(shape(f['geometry']).symmetric_difference(expected), 34) < 0.01, f"LA area differs from its members: {f['id']}")
+    regions = {f['properties']['name'] for f in read(ROOT / 'maps/la-regions/areas.geojson')['features']}
+    check(regions == {f['properties']['region'] for f in la}, 'LA areas must name an LA region')
+    sf = read(ROOT / 'maps/sf-neighborhoods-focused/areas.geojson')['features']
+    names = sorted(f['properties']['name'] for f in read(ROOT / 'data/sources/sf-find-neighborhoods.geojson')['features'])
+    check(sorted(m for f in sf for m in f['properties']['sourceAreaIDs']) == names, 'SF areas must use each neighborhood once')
+    alcatraz = next(shape(f['geometry']) for f in sf if f['id'] == 'SF-ALCATRAZ')
+    check(alcatraz.covers(Point(-122.4229, 37.8267)) and area_km2(alcatraz, 37.8) < 0.2, 'Alcatraz must be the island only')
+    bay = read(ROOT / 'maps/bay-area-cities/areas.geojson')['features']
+    counties = shape(unary_union([shape(f['geometry']) for f in read(ROOT / 'maps/bay-area-counties/areas.geojson')['features']]))
+    cities = unary_union([shape(f['geometry']) for f in bay])
+    check(area_km2(counties.symmetric_difference(cities), 37.8) < 0.5, 'Bay Area cities must cover the nine counties')
+    for name, point in [('Stanford', (-122.17, 37.427)), ('Oakland', (-122.27, 37.805)), ('San Jose', (-121.89, 37.335))]:
+        check(next(shape(f['geometry']) for f in bay if f['properties']['name'] == name).covers(Point(point)),
+              f'Bay Area city in the wrong place: {name}')
+    print(f'PASS: {len(la)} LA, {len(sf)} San Francisco and {len(bay)} Bay Area practice areas match their sources.')
+
+
 def check_land_sources():
     # Compare every generated state/country feature with the pinned source.
     # Source identities, membership and land coverage must survive lake clipping.
@@ -207,25 +245,18 @@ def check_land_sources():
                   f"Land differs from source minus mapped lakes: {f['id']}")
             check(geometry.intersection(water).area < 1e-10, f"Lake remains filled as land: {f['id']}")
 
-    water_probes = {
-        'us-states': [(-87, 43.5), (-112.5, 41.1), (-81, 26.9)],
-        'germany-states': [(9.4, 47.62), (12.7, 53.43), (11.46, 53.7)],
-        'world-countries': [(-87, 43.5), (108, 53), (33, -1), (-112.5, 41.1)],
-        'nyc-boroughs': [(-73.965, 40.743), (-74.015, 40.72)],
-        'nyc-neighborhoods-focused': [(-73.965, 40.743), (-74.015, 40.72),
-            (-73.99278510511897, 40.70465085326032), (-73.95473150505875, 40.73979288426392)],
-    }
-    for map_id, points in water_probes.items():
+    for map_id, points in WATER_PROBES.items():
         for filename in ('areas.geojson', 'areas-lowres.geojson'):
             geometries = [shape(f['geometry']) for f in read(ROOT / 'maps' / map_id / filename)['features']]
             for point in points:
                 check(not any(g.covers(Point(point)) for g in geometries), f'Water probe selected land: {map_id} {filename} {point}')
-    print('PASS: all 309 state/country features match source land; lake and NYC river probes remain water.')
+    print('PASS: all 309 state/country features match source land; lake, river and bay probes remain water.')
 
 
 def main():
     verify_sources()
     check_land_sources()
+    check_city_areas()
     for identifier in LIMITS:
         folder = ROOT / 'maps' / identifier
         original = read(folder / 'areas.geojson')['features']
@@ -252,14 +283,15 @@ def main():
         check(m['id'] == entry['id'] and m['name'] == entry['name'], 'Catalog/manifest mismatch')
         check(m['schemaVersion'] == 2 and m['coordinateSystem'] == 'OGC:CRS84', 'Invalid map contract')
         check(m['sourceId'] in SOURCE_IDS, f"Undocumented source: {m['sourceId']}")
-        check(m['areaType'] in ('state', 'borough', 'neighborhood', 'country', 'area'), 'Invalid area type')
+        check(m['areaType'] in ('state', 'borough', 'neighborhood', 'country', 'area', 'region', 'county'), 'Invalid area type')
         path = asset(manifest_path.parent, m['geometryAsset'])
         if path not in geometries:
             features, bounds = collection(path)
             check(len(features) == GEOMETRY_COUNTS[path.parent.name], 'Unexpected geometry count')
-            if path.parent.name.startswith('nyc-'):
-                check(-74.3 <= bounds[0] < bounds[2] <= -73.6 and
-                      40.4 <= bounds[1] < bounds[3] <= 41, 'NYC coordinates outside expected region')
+            for prefix, box in REGION_BOUNDS.items():
+                if path.parent.name.startswith(prefix):
+                    check(box[0] <= bounds[0] < bounds[2] <= box[2] and box[1] <= bounds[1] < bounds[3] <= box[3],
+                          f'{path.parent.name}: coordinates outside expected region')
             if path.parent.name == 'germany-states':
                 check(5 <= bounds[0] < bounds[2] <= 16 and
                       47 <= bounds[1] < bounds[3] <= 56, 'Germany coordinates outside expected region')
@@ -322,7 +354,7 @@ def main():
               f'Missing requested neighborhood: {name}')
         check(shape(matches[0]['geometry']).is_valid, f'Invalid requested neighborhood: {name}')
     check_focused_neighborhoods(candidates)
-    print(f'PASS: 12 catalog map packs, {sum(GEOMETRY_COUNTS.values())} valid area features, 769 legacy city points, and source hashes.')
+    print(f'PASS: {len(EXPECTED_COUNTS)} catalog map packs, {sum(GEOMETRY_COUNTS.values())} valid area features, 769 legacy city points, and source hashes.')
     print('Original NYC snapshot retained; repairs applied before practice groups are merged.')
 
 

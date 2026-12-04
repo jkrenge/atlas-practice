@@ -1,6 +1,6 @@
 # Atlas Practice
 
-Atlas Practice is a geography practice app for iPhone and iPad: the US states, the German states, and New York City's boroughs and neighborhoods. It works offline and needs no account.
+Atlas Practice is a geography practice app for iPhone and iPad: the US states, the German states, the world, and the boroughs, regions and neighborhoods of New York City, Los Angeles and the San Francisco Bay Area. It works offline and needs no account.
 
 <p>
   <img src="website/assets/screens/01-home.jpg" width="220" alt="The home screen: the yellow Atlas title over an atlas map, a card to start Find the area on the United States, and map cards for the United States and Germany.">
@@ -8,7 +8,7 @@ Atlas Practice is a geography practice app for iPhone and iPad: the US states, t
   <img src="website/assets/screens/06-results.jpg" width="220" alt="The results screen: 100% on the first try, a red Cartographer rank stamp, and buttons for Another round and Done.">
 </p>
 
-- **Maps:** the 50 US states, the 16 German states, the 197 countries of the world, and New York City's five boroughs and 53 neighborhood areas.
+- **Maps:** the 50 US states, the 16 German states, the 197 countries of the world, New York City's five boroughs and 53 neighborhood areas, Los Angeles County's 11 regions and 57 neighborhood areas, the Bay Area's nine counties and 25 city areas, and 30 San Francisco neighborhood areas.
 - **Ten ways to play the US and German maps:** Find the area, Name the area, State capitals, State flags, Nicknames & slogans, Locate capitals, Locate cities, City populations, Locate landmarks, and Beat the clock. The world and New York City maps have Find the area, Name the area, and Beat the clock.
 - **Beat the clock:** a timed challenge on every map. Pin 15 places with 15 seconds each; a closer and faster pin keeps more of the 1,000 points per place, and each map remembers its high score. The world map asks for 148 major cities, New York City for 56 sights, squares and bridges, and the US and German maps for their cities and landmarks.
 - **Rounds and rematches:** in Settings, choose 10, 25 or all questions per round, and no timer or a 30- or 60-second countdown per question (default: 10 questions, 30 s). A missed question comes back once for a rematch.
@@ -58,6 +58,11 @@ All playable geometry uses GeoJSON with WGS 84 longitude and latitude coordinate
 | NYC boroughs | 5 | 5 boroughs |
 | NYC neighborhoods | 53 | 38 Manhattan areas plus 15 outside Manhattan |
 | NYC statistical neighborhoods | 262 | 197 residential 2020 NTAs |
+| Los Angeles regions | 11 | 11 County Planning Areas |
+| LA neighborhoods | 57 | 57 neighborhoods, cities and practice areas |
+| Bay Area counties | 9 | 9 counties |
+| Bay Area cities | 25 | 16 cities, San Francisco, 4 county remainders, 4 whole counties |
+| SF neighborhoods | 30 | 30 neighborhoods and practice areas |
 | World | 242 | 197 countries |
 | Africa | Shared world geometry | 52 |
 | Asia | Shared world geometry | 48 |
@@ -66,13 +71,13 @@ All playable geometry uses GeoJSON with WGS 84 longitude and latitude coordinate
 | South America | Shared world geometry | 12 |
 | Oceania | Shared world geometry | 14 |
 
-The app shows the first four maps and World. State and country geometry excludes mapped lakes from Natural Earth physical layers at the same scale as its boundaries: 1:10 million for states and 1:50 million for countries. These are generalized learning maps, not survey-grade maps.
+The app shows every map except the NYC statistical neighborhoods and the continents. State and country geometry excludes mapped lakes from Natural Earth physical layers at the same scale as its boundaries: 1:10 million for states and 1:50 million for countries. These are generalized learning maps, not survey-grade maps.
 
 The World list has 197 questions: the 193 UN member states, the two UN observer states, Kosovo and Taiwan. Dependencies, constituent countries such as Greenland, and other territories are drawn as background. Boundaries and continent labels follow Natural Earth, which generally maps de facto control. The six continent lists contain 194 questions in total: the source places Seychelles, Mauritius, and Maldives in `Seven seas (open ocean)`, so they appear only in the World list. The continent packs are not in the app. There is no Antarctica country quiz.
 
-The home screen lists the US, Germany and the World, plus one New York City card that opens a city page with two maps: the boroughs and the focused neighborhood pack. The separate official NTA dataset remains a statistical reference. Chinatown, Nolita, Tribeca, and Financial District have separate geometry in the neighborhood game. Manhattan keeps all 37 source areas, plus Seaport, hand-drawn out of the Financial District (see [carve-outs](data/nyc-carve-outs.json)). Bed-Stuy, DUMBO, Williamsburg, Greenpoint, Park Slope, Prospect Heights, Downtown Brooklyn, Crown Heights, Prospect Park, and Long Island City stay separate. West Brooklyn, South & East Brooklyn, and Queens (other areas) combine the remaining Brooklyn and Queens neighborhoods. The Bronx and Staten Island each use one official borough polygon. These broad groups are practice areas. The unmodified mirror remains in `data/candidates`; repairs occur before grouping. Each practice area is then clipped to its own official borough shoreline. This preserves membership and inland divisions but does not fill source gaps. See [group membership](data/nyc-learning-groups.json). Neighborhood boundaries are approximate and include parks and islands; whether the mirror matches the licensed download is unconfirmed (see [source notes](data/SOURCES.md)). The focused map has a new ID, so earlier scores from the 266-area map stay separate.
+The home screen lists the US, Germany and the World, plus one card per city that opens a city page with its maps: New York City (boroughs, neighborhoods), Los Angeles (regions, neighborhoods) and the San Francisco Bay Area (counties, cities, San Francisco). The separate official NTA dataset remains a statistical reference. Chinatown, Nolita, Tribeca, and Financial District have separate geometry in the neighborhood game. Manhattan keeps all 37 source areas, plus Seaport, hand-drawn out of the Financial District (see [carve-outs](data/nyc-carve-outs.json)). Bed-Stuy, DUMBO, Williamsburg, Greenpoint, Park Slope, Prospect Heights, Downtown Brooklyn, Crown Heights, Prospect Park, and Long Island City stay separate. West Brooklyn, South & East Brooklyn, and Queens (other areas) combine the remaining Brooklyn and Queens neighborhoods. The Bronx and Staten Island each use one official borough polygon. These broad groups are practice areas. The unmodified mirror remains in `data/candidates`; repairs occur before grouping. Each practice area is then clipped to its own official borough shoreline. This preserves membership and inland divisions but does not fill source gaps. See [group membership](data/nyc-learning-groups.json). Neighborhood boundaries are approximate and include parks and islands; whether the mirror matches the licensed download is unconfirmed (see [source notes](data/SOURCES.md)). The focused map has a new ID, so earlier scores from the 266-area map stay separate.
 
-`content/learning.json` contains 66 state facts, 60 ranked cities, 70 curated sights, and the Beat the clock places for the maps without such facts: 148 world cities from Natural Earth and 56 New York City sights from Wikidata. State flags are bundled PNGs from Wikimedia Commons with file-specific credits. US city populations use Census Vintage 2025, 2025-07-01; German cities use Destatis, 2024-12-31. These are city/municipal populations, not metro areas. US consolidated-government balances and Washington, DC follow the Census ranking. Landmarks form a curated learning list, not a measured popularity ranking. Each point has a source link, and park reference points are labeled.
+`content/learning.json` contains 66 state facts, 60 ranked cities, 70 curated sights, and the Beat the clock places for the maps without such facts: 148 world cities from Natural Earth, and from Wikidata 56 New York City, 55 Los Angeles, 46 San Francisco and 44 Bay Area sights. State flags are bundled PNGs from Wikimedia Commons with file-specific credits. US city populations use Census Vintage 2025, 2025-07-01; German cities use Destatis, 2024-12-31. These are city/municipal populations, not metro areas. US consolidated-government balances and Washington, DC follow the Census ranking. Landmarks form a curated learning list, not a measured popularity ranking. Each point has a source link, and park reference points are labeled.
 
 The older `data/us-cities.geojson` remains a cartographic reference with 769 Natural Earth city/town points. Its population fields do not feed the city games.
 
@@ -115,12 +120,13 @@ Keeping source snapshots in Git makes the data build independent of upstream upd
 - `maps/*/areas.geojson`: Full source-derived geometry retained for validation.
 - `maps/*/areas-lowres.geojson`: Simplified geometry used by the app for rendering and selection.
 - `data/sources/`: Original source snapshots, committed for reproducible builds.
-- `data/source-checksums.json`: SHA-256 lock for the nine geographic snapshots.
+- `data/source-checksums.json`: SHA-256 lock for the 14 geographic snapshots.
 - [data/SOURCES.md](data/SOURCES.md): Source URLs, versions, terms, and selection rules.
-- [data/MAP_REVIEW.md](data/MAP_REVIEW.md): Review of all 12 packs, shoreline corrections, and limits.
+- [data/MAP_REVIEW.md](data/MAP_REVIEW.md): Review of the first 12 packs (before Los Angeles and the Bay Area), shoreline corrections, and limits.
 - [data/VALIDATION.md](data/VALIDATION.md): What the data validators check.
 - `data/nyc-learning-groups.json`: The 15 NYC practice areas outside Manhattan and their source members.
 - `data/nyc-carve-outs.json`: The hand-drawn Seaport outline.
+- `data/la-learning-areas.json`, `data/sf-learning-areas.json`, `data/bay-area-learning-areas.json`: The LA, San Francisco and Bay Area practice areas and their source members.
 - `data/us-cities.geojson`: Retained Natural Earth city Point features.
 - `content/learning.json` and `content/flags/`: Offline game facts and authentic flag images.
 - `data/learning/`: Reviewed identities, selections, slogan sources, and flag metadata.
@@ -135,7 +141,7 @@ The SVG is decorative reference material. It has no verified registration to geo
 
 ## App structure
 
-- `ios/Atlas/AtlasApp.swift`: app entry, the home screen, the NYC city page, map pages, practice, study, results, Settings, and Sources.
+- `ios/Atlas/AtlasApp.swift`: app entry, the home screen, the city pages, map pages, practice, study, results, Settings, and Sources.
 - `ios/Atlas/AtlasBackdrop.swift`: the shared world-map backdrop and its cameras.
 - `ios/Atlas/AtlasCollage.swift`: paper cards, label tape, and the rank stamp.
 - `ios/Atlas/MapData.swift`: schema-version-2 manifests and Polygon/MultiPolygon decoding, including shared geometry paths.
@@ -143,9 +149,9 @@ The SVG is decorative reference material. It has no verified registration to geo
 - `ios/Atlas/MapView.swift`: native map drawing, previews, and touch gestures, with SwiftUI zoom controls; also the app's colors.
 - `ios/Atlas/PracticeSession.swift`: question queue, spaced review, scoring, feedback lines, ranks, and local progress.
 - `ios/Atlas/LearningContent.swift`: fact database loading and geographic distance.
-- `ios/Atlas/GameCenter.swift`: Game Center sign-in, Beat the clock score submission (leaderboard `challenge.<map id with underscores>`), and the leaderboard button.
+- `ios/Atlas/GameCenter.swift`: Game Center sign-in, Beat the clock score submission (leaderboard `challenge.<map id with underscores>`), the leaderboard button, and the 14 achievements (`achievement.<id>`), worked out from saved progress and the round just finished.
 - `ios/Atlas/ReferenceScreen.swift`: Browse facts.
-- `ios/Atlas/PrivacyInfo.xcprivacy`: privacy manifest (no tracking; crash, diagnostic and usage data, not linked to the user; feedback and its optional email address, linked).
+- `ios/Atlas/PrivacyInfo.xcprivacy`: privacy manifest (no tracking; crash, diagnostic and usage data and feedback, not linked to the user).
 - `ios/AtlasTests` and `ios/AtlasUITests`: geometry/session checks and Simulator interaction tests.
 
 The lower 48 use Albers equal-area with standard parallels 29.5°/45.5°, central longitude −96°, and origin latitude 37.5°. Alaska and Hawaii use separate equirectangular view regions centered at −154°/64° and −157°/20°. Longitude wrapping around Alaska preserves the Aleutian Islands across ±180°. Germany and NYC use an equirectangular projection centered on their geometry. The world uses the Mercator projection centered on 0°, with latitude clamped to 85°N and 76°S; the source cuts polygons at ±180°, so nothing wraps. Every view is fitted to its question areas, so on the world map Antarctica runs off the lower edge. Each region has an explicit inverse; uniform fitting preserves aspect ratio. The five exposed map layouts are tested. The continent views need a separate camera review before exposure.

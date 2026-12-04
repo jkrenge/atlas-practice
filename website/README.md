@@ -57,7 +57,7 @@ The app screenshots, on fresh iPhone 17 Pro, iPhone 17 Pro Max and iPad Pro 13-i
 scripts/screenshots.sh
 ```
 
-The page markup expects these eight files with these names: `01-home`, `02-find-the-area`, `03-correct`, `04-flags`, `05-new-york-city`, `06-results`, `07-facts`, `08-settings`. If a capture changes what it shows, update its `alt` text in `index.html`.
+The page markup expects these eight files with these names: `01-home`, `02-find-the-area`, `03-correct`, `04-flags`, `05-los-angeles`, `06-results`, `07-facts`, `08-settings`. If a capture changes what it shows, update its `alt` text in `index.html`.
 
 `assets/og.jpg` (1200 × 630, the link preview) is a crop of `atlas-map.jpg` with the yellow Atlas tape, made by hand. Redo it if the map changes. `favicon.png`, `apple-touch-icon.png` and `icon-512.png` are scaled copies of the app icon.
 
@@ -76,6 +76,6 @@ grep -rn 'TODO(owner)\|class="todo"' website
 - [x] **App Store link.** `index.html`, hero notice: Apple's Download on the App Store badge (`assets/app-store-badge.svg`, black, US English, unmodified from Apple's marketing resources) linking to https://apps.apple.com/app/id6839678011 (added 2026-11-30).
 - [x] **Safari App Store banner.** The `apple-itunes-app` meta tag in `index.html`, app ID 6839678011.
 - [x] **Screenshots.** Retaken for 1.0 (2) on 2026-11-25 with `scripts/screenshots.sh`; alt text checked. Run it again after any visible change so the pictures match what ships.
-- [ ] **App Store Connect.** Use `https://atlas-practice.app/privacy/` as the Privacy Policy URL and `https://atlas-practice.app/support/` as the Support URL. The App Privacy answers must match `ios/Atlas/PrivacyInfo.xcprivacy` and the privacy page: Crash Data, Performance Data, Other Diagnostic Data, Product Interaction, Email Address and Customer Support, none used for tracking. Email Address and Customer Support are linked to the user; the rest are not.
+- [ ] **App Store Connect.** Use `https://atlas-practice.app/privacy/` as the Privacy Policy URL and `https://atlas-practice.app/support/` as the Support URL. The App Privacy answers must match `ios/Atlas/PrivacyInfo.xcprivacy` and the privacy page: Crash Data, Performance Data, Other Diagnostic Data, Product Interaction and Customer Support, none linked to the user and none used for tracking. Builds up to 8 also asked for an optional email address with feedback (Email Address, linked to the user).
 
-When the privacy policy changes, update its effective date (currently 2026-11-29).
+When the privacy policy changes, update its effective date (currently 2026-11-30).

@@ -42,6 +42,11 @@ Each feature has a unique string `id`, a nonempty `properties.name`, and `proper
 | NYC focused practice areas | Original source URI for retained neighborhoods; `NYC-PRACTICE-` plus group name for merged areas; `NYC-PRACTICE-SEAPORT` for the hand-drawn Seaport; official borough ID for the Bronx and Staten Island | `borough`, `shorelineSourceId`, `shorelineAreaID`; outside Manhattan and for Seaport: `sourceId`, `sourceAreaIDs`; Seaport: `outlineSource` |
 | NYC NTAs | `NYC-` plus `nta2020` | `borough`, `ntaType` |
 | World countries | `NE-` plus Natural Earth `NE_ID` | `continent`, `sourceType`, `adminCode` |
+| LA regions | `LA-REGION-` plus `AREA_NUM` | none |
+| LA practice areas | `LA-` plus the area name | `region`, `sourceId`, `sourceAreaIDs` (CSA `LABEL` values) |
+| Bay Area counties | `BAY-COUNTY-` plus Census `GEOID` | none |
+| Bay Area practice areas | `BAY-` plus the area name | `county`, `sourceId` |
+| San Francisco practice areas | `SF-` plus the area name | `sourceId`, `sourceAreaIDs` (SF Find `name` values), `shorelineSourceId` |
 
 State manifests use `natural-earth-admin1-land`; world and continent manifests use `natural-earth-countries-land`. These IDs identify the original administrative boundaries minus the matching-scale physical lake mask. NYC focused areas use historical neighborhood divisions, plus a hand-drawn Seaport outline (`data/nyc-carve-outs.json`), clipped to official borough land. See [source recipes](data/SOURCES.md).
 
@@ -49,7 +54,7 @@ IDs are stable within the pinned source snapshots. Check source ID changes when 
 
 The manifest's `areas` list controls eligibility for the active map. A shared world feature can have `quizEligible: true` and still be outside a continent's question list. Features outside that list are background. The renderer can crop the view, but it must retain complete answer geometry. Full overseas geometry is preserved. Do not assume each country lies in one compact bounding box.
 
-US states, German states, the world, NYC boroughs, and the focused NYC areas are exposed in the app. The NTA and continent packs are stored references. Continent manifests share complete world geometry; their camera bounds must be reviewed before exposure.
+US states, German states, the world, NYC boroughs, the focused NYC areas, and the Los Angeles, Bay Area and San Francisco maps are exposed in the app. The NTA and continent packs are stored references. Continent manifests share complete world geometry; their camera bounds must be reviewed before exposure.
 
 The data contains antimeridian geometry, including Alaska's Aleutian Islands. A naive longitude minimum and maximum can span most of the world. Handle wrapping, polygon splitting, and clipping explicitly in the renderer.
 

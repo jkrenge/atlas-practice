@@ -92,6 +92,9 @@ struct PracticeSession {
     private(set) var missed: [Area] = []
     /// Consecutive correct answers, review questions included.
     private(set) var streak = 0
+    private(set) var bestStreak = 0
+    /// Most challenge points for a single place.
+    private(set) var bestPoints = 0
     /// Challenge points; zero in every other mode.
     private(set) var score = 0
     let mode: PracticeMode
@@ -140,6 +143,8 @@ struct PracticeSession {
         answer = result
         score += result.points
         streak = result.correct ? streak + 1 : 0
+        bestStreak = max(bestStreak, streak)
+        bestPoints = max(bestPoints, result.points)
         if question.isReview {
             if result.correct { reviewedCorrect += 1 }
         } else if result.correct {

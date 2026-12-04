@@ -7,7 +7,7 @@ import UIKit
 
 @Test func allCatalogPacksResolveAndDecode() throws {
     let library = try MapLibrary()
-    #expect(library.catalog.maps.count == 12)
+    #expect(library.catalog.maps.count == 17)
     for entry in library.catalog.maps {
         let pack = try library.load(entry.id)
         #expect(pack.areas.count == entry.areaCount)
@@ -56,7 +56,16 @@ import UIKit
         ("nyc-neighborhoods-focused", "NYC-PRACTICE-SOUTH-EAST-BROOKLYN", Coordinate(-73.97, 40.59)),
         ("nyc-neighborhoods-focused", "NYC-PRACTICE-OTHER-QUEENS", Coordinate(-73.82, 40.73)),
         ("nyc-neighborhoods-focused", "http://nyc.pediacities.com/Resource/Neighborhood/DUMBO", Coordinate(-73.989, 40.703)),
-        ("nyc-neighborhoods-focused", "http://nyc.pediacities.com/Resource/Neighborhood/Long_Island_City", Coordinate(-73.948, 40.744))
+        ("nyc-neighborhoods-focused", "http://nyc.pediacities.com/Resource/Neighborhood/Long_Island_City", Coordinate(-73.948, 40.744)),
+        ("la-regions", "LA-REGION-5", Coordinate(-118.45, 34.03)),
+        ("la-neighborhoods-focused", "LA-LOS-FELIZ-AND-GRIFFITH-PARK", Coordinate(-118.3004, 34.1184)),
+        ("la-neighborhoods-focused", "LA-SANTA-MONICA", Coordinate(-118.49, 34.02)),
+        ("la-neighborhoods-focused", "LA-MARINA-DEL-REY", Coordinate(-118.4384, 33.9755)),
+        ("bay-area-counties", "BAY-COUNTY-06075", Coordinate(-122.44, 37.76)),
+        ("bay-area-cities", "BAY-STANFORD", Coordinate(-122.17, 37.427)),
+        ("bay-area-cities", "BAY-OAKLAND", Coordinate(-122.27, 37.805)),
+        ("sf-neighborhoods-focused", "SF-ALCATRAZ", Coordinate(-122.4229, 37.8267)),
+        ("sf-neighborhoods-focused", "SF-HAYES-VALLEY", Coordinate(-122.4245, 37.7765))
     ]
     for (map, id, coordinate) in cases {
         let pack = try library.load(map)
@@ -227,7 +236,7 @@ import UIKit
 }
 
 @Test func atlasCamerasStayOnTheMap() {
-    for camera in [AtlasCamera.home, .sources, .settings] + ["us-states", "germany-states", "nyc-boroughs"].map(AtlasCamera.pack) {
+    for camera in [AtlasCamera.home, .sources, .settings] + ["us-states", "germany-states", "nyc-boroughs", "la-regions", "bay-area-cities", "sf-neighborhoods-focused"].map(AtlasCamera.pack) {
         let point = AtlasWorld.point(longitude: camera.longitude, latitude: camera.latitude)
         #expect(CGRect(origin: .zero, size: AtlasWorld.size).contains(point))
         #expect(camera.span > 0 && camera.span < 360)
@@ -552,7 +561,10 @@ func nativeMapReusesTilesAndKeepsTapCoordinatesAligned(_ id: String) throws {
         ("germany-states", "DE-BW", [Coordinate(9.4, 47.62), Coordinate(12.7, 53.43), Coordinate(11.46, 53.7)]),
         ("nyc-boroughs", "NYC-BORO-1", [Coordinate(-73.965, 40.743), Coordinate(-74.015, 40.72)]),
         ("nyc-neighborhoods-focused", "NYC-BORO-5", [Coordinate(-73.965, 40.743), Coordinate(-74.015, 40.72),
-            Coordinate(-73.99278510511897, 40.70465085326032), Coordinate(-73.95473150505875, 40.73979288426392)])
+            Coordinate(-73.99278510511897, 40.70465085326032), Coordinate(-73.95473150505875, 40.73979288426392)]),
+        ("la-neighborhoods-focused", "LA-SANTA-MONICA", [Coordinate(-118.55, 33.95), Coordinate(-118.15, 33.70)]),
+        ("bay-area-cities", "BAY-OAKLAND", [Coordinate(-122.37, 37.80), Coordinate(-122.3, 37.65)]),
+        ("sf-neighborhoods-focused", "SF-FINANCIAL-DISTRICT", [Coordinate(-122.37, 37.80)])
     ]
     for (mapID, regionID, coordinates) in probes {
         let pack = try MapLibrary().load(mapID)
@@ -672,4 +684,52 @@ func nativeMapReusesTilesAndKeepsTapCoordinatesAligned(_ id: String) throws {
     for shape in layout.shapes where layout.eligibleIDs.contains(shape.id) && !["Russia", "Fiji", "United States of America", "Kiribati", "New Zealand"].contains(pack.area(shape.id)?.name) {
         #expect(shape.bounds.width < frame.width / 2, "\(pack.area(shape.id)?.name ?? shape.id) spans the map")
     }
+}
+
+@Test func achievementsFromOneRound() {
+    let areas = (1...50).map { Area(id: "\($0)", name: "\($0)") }
+    func play(_ areas: [Area], mode: PracticeMode = .find, misses: Int = 0) -> PracticeSession {
+        var session = PracticeSession(areas: areas, mode: mode, count: areas.count, ordered: true)
+        while let question = session.current {
+            session.submit(session.index < misses ? nil : question.area)
+            session.advance()
+        }
+        return session
+    }
+    #expect(Achievement.earned(by: play(areas), map: "us-states") == [.flawless, .onARoll, .allFifty])
+    #expect(Achievement.earned(by: play(areas, mode: .flag), map: "us-states") == [.flawless, .onARoll])
+    #expect(Achievement.earned(by: play(Array(areas.prefix(5))), map: "us-states").isEmpty)
+    // Three misses, each put right on review, and ten straight to finish.
+    #expect(Achievement.earned(by: play(Array(areas.prefix(10)), misses: 3), map: "germany-states") == [.comeback, .onARoll])
+    #expect(Achievement.earned(by: PracticeSession(areas: areas, mode: .find), map: "us-states").isEmpty)
+
+    let here = MapPin(coordinate: Coordinate(2.35, 48.86), regionID: "")
+    var challenge = PracticeSession(areas: areas, mode: .challenge, count: PracticeMode.challengeCount, ordered: true)
+    challenge.submitLocation(here, target: here, toleranceKM: 300, rangeKM: 3000, timeLeft: 1)
+    challenge.advance()
+    while !challenge.isComplete { challenge.expire(); challenge.advance() }
+    #expect(Achievement.earned(by: challenge, map: "world-countries") == [.bullseye])
+}
+
+@MainActor
+@Test func achievementsFromSavedProgress() throws {
+    let suite = "AtlasTests.achievements.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    #expect(Achievement.earned(from: ProgressStore(defaults: defaults)).isEmpty)
+
+    var records: [String: PracticeRecord] = [:]
+    for map in MapLibrary.starterIDs { records[map + ".find"] = PracticeRecord(sessions: 5) }
+    for mode in PracticeMode.allCases { records["us-states." + mode.rawValue + ".30s"] = PracticeRecord(sessions: 1) }
+    records["world-countries.challenge"] = PracticeRecord(sessions: 1, highScore: 12_000)
+    defaults.set(try JSONEncoder().encode(records), forKey: "practiceProgress.v1")
+    #expect(Achievement.earned(from: ProgressStore(defaults: defaults))
+            == [.firstSteps, .regular, .globetrotter, .coastToCoast, .everyAngle, .againstTheClock, .tenThousandClub])
+
+    records = ["nyc-boroughs.find": PracticeRecord(sessions: 100), "la-regions.find": PracticeRecord(sessions: 1),
+               "us-states.challenge": PracticeRecord(sessions: 1, highScore: 13_000)]
+    defaults.set(try JSONEncoder().encode(records), forKey: "practiceProgress.v1")
+    #expect(Achievement.earned(from: ProgressStore(defaults: defaults))
+            == [.firstSteps, .regular, .cartographer, .againstTheClock, .tenThousandClub, .clockwork])
+    #expect(Set(Achievement.allCases.map(\.id)).count == 14)
 }

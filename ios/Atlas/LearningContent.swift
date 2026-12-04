@@ -44,7 +44,7 @@ struct LearningContent: Sendable, Decodable {
     let states: [StateFact]
     let cities: [PlaceFact]
     let landmarks: [PlaceFact]
-    /// By map ID; both New York maps share "nyc".
+    /// By map ID, or by `MapPack.challengeKey` for city maps.
     let challenge: [String: [ChallengePlace]]
 
     static func load(bundle: Bundle = .main) throws -> LearningContent {
@@ -53,7 +53,8 @@ struct LearningContent: Sendable, Decodable {
         }
         let data = try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
         guard data.schemaVersion == 1, data.states.count == 66, data.cities.count == 60, data.landmarks.count == 70,
-              data.challenge["world-countries"]?.count == 148, data.challenge["nyc"]?.count == 56 else {
+              data.challenge["world-countries"]?.count == 148, data.challenge["nyc"]?.count == 56,
+              data.challenge["la"]?.count == 55, data.challenge["sf"]?.count == 46, data.challenge["bay-area"]?.count == 44 else {
             throw MapLoadError.invalid("The learning content is incomplete.")
         }
         return data
@@ -69,7 +70,7 @@ struct LearningContent: Sendable, Decodable {
         switch mode {
         case .cityLocation, .population: places(in: pack, landmarks: false).map(\.area)
         case .landmarkLocation: places(in: pack, landmarks: true).map(\.area)
-        case .challenge: challenge[pack.isNYC ? "nyc" : pack.id]?.map { Area(id: $0.id, name: $0.name) }
+        case .challenge: challenge[pack.challengeKey]?.map { Area(id: $0.id, name: $0.name) }
             ?? (places(in: pack, landmarks: false) + places(in: pack, landmarks: true)).map(\.area)
         default: pack.areas
         }

@@ -16,14 +16,17 @@ final class AtlasUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["questionPrompt"].waitForExistence(timeout: 5))
         capture("Quiz-\(map)-\(mode)")
     }
-    /// NYC maps sit on the New York City page, one level below the home screen.
+    /// City maps sit on their city's page, one level below the home screen.
+    func city(of map: String) -> String? {
+        map.hasPrefix("nyc-") ? "nyc" : map.hasPrefix("la-") ? "la" : map.hasPrefix("bay-area-") || map.hasPrefix("sf-") ? "bay-area" : nil
+    }
     func openMap(_ map: String) {
-        if map.hasPrefix("nyc-") { tap(app.buttons["map-nyc"]) }
+        if let city = city(of: map) { tap(app.buttons["map-\(city)"]) }
         tap(app.buttons["map-\(map)"])
     }
     func backHome(from map: String) {
         app.navigationBars.buttons.firstMatch.tap()
-        if map.hasPrefix("nyc-") {
+        if city(of: map) != nil {
             XCTAssertTrue(app.buttons["map-\(map)"].waitForExistence(timeout: 5))
             app.navigationBars.buttons.firstMatch.tap()
         }
@@ -68,7 +71,8 @@ final class AtlasUITests: XCTestCase {
         app.terminate()
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
-        for mapID in ["us-states", "germany-states", "nyc-boroughs", "nyc-neighborhoods-focused"] {
+        for mapID in ["us-states", "germany-states", "nyc-boroughs", "nyc-neighborhoods-focused",
+                      "la-regions", "la-neighborhoods-focused", "bay-area-counties", "bay-area-cities", "sf-neighborhoods-focused"] {
             openMap(mapID)
             XCTAssertTrue(app.buttons["study-map"].waitForExistence(timeout: 5))
             backHome(from: mapID)
@@ -112,7 +116,7 @@ final class AtlasUITests: XCTestCase {
             XCTAssertTrue(app.buttons["map-us-states"].waitForExistence(timeout: 5))
             // Bring the card on screen before measuring, so scrolling is not timed. Since the city
             // page, NYC runs also push it, so their numbers differ from runs before it.
-            let card = app.buttons[mapID.hasPrefix("nyc-") ? "map-nyc" : "map-\(mapID)"]
+            let card = app.buttons["map-\(city(of: mapID) ?? mapID)"]
             for _ in 0..<4 where !card.isHittable { app.scrollViews.firstMatch.swipeUp() }
             startMeasuring()
             open(mapID, mode: "name")
@@ -614,7 +618,7 @@ final class AtlasUITests: XCTestCase {
         fresh(); open("us-states", mode: "name")
         tap(app.buttons["choice-US-WA"]); settle(); capture("03-correct")
         fresh(); open("us-states", mode: "flag"); settle(); capture("04-flags")
-        fresh(); tap(app.buttons["map-nyc"]); settle(); capture("05-new-york-city")
+        fresh(); tap(app.buttons["map-la"]); settle(); capture("05-los-angeles")
         fresh(); open("nyc-boroughs", mode: "name")
         for id in ["5", "3", "4", "1", "2"] {
             tap(app.buttons["choice-NYC-BORO-\(id)"])

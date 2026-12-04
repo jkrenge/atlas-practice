@@ -1,0 +1,755 @@
+[
+  {
+    "id": "LA-DOWNTOWN-LA",
+    "name": "Downtown LA",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Downtown",
+      "Los Angeles - Little Tokyo",
+      "Los Angeles - Wholesale District",
+      "Los Angeles - Chinatown"
+    ]
+  },
+  {
+    "id": "LA-HOLLYWOOD",
+    "name": "Hollywood",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Hollywood",
+      "Los Angeles - East Hollywood",
+      "Los Angeles - Little Armenia",
+      "Los Angeles - Thai Town"
+    ]
+  },
+  {
+    "id": "LA-HOLLYWOOD-HILLS",
+    "name": "Hollywood Hills",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Hollywood Hills"
+    ]
+  },
+  {
+    "id": "LA-SILVER-LAKE",
+    "name": "Silver Lake",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Silverlake"
+    ]
+  },
+  {
+    "id": "LA-ECHO-PARK",
+    "name": "Echo Park",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Echo Park",
+      "Los Angeles - Angelino Heights",
+      "Los Angeles - Elysian Park"
+    ]
+  },
+  {
+    "id": "LA-LOS-FELIZ-AND-GRIFFITH-PARK",
+    "name": "Los Feliz & Griffith Park",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Los Feliz"
+    ]
+  },
+  {
+    "id": "LA-KOREATOWN",
+    "name": "Koreatown",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Koreatown",
+      "Los Angeles - Wilshire Center",
+      "Los Angeles - Little Bangladesh"
+    ]
+  },
+  {
+    "id": "LA-MID-WILSHIRE-AND-MID-CITY",
+    "name": "Mid-Wilshire & Mid-City",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Hancock Park",
+      "Los Angeles - Miracle Mile",
+      "Los Angeles - Park La Brea",
+      "Los Angeles - Brookside",
+      "Los Angeles - Sycamore Square",
+      "Los Angeles - Carthay",
+      "Los Angeles - South Carthay",
+      "Los Angeles - Mid-city",
+      "Los Angeles - Country Club Park",
+      "Los Angeles - Melrose",
+      "Los Angeles - Crestview",
+      "Los Angeles - Alsace",
+      "Los Angeles - Cadillac-Corning",
+      "Los Angeles - Cloverdale/Cochran",
+      "Los Angeles - Exposition",
+      "Los Angeles - Faircrest Heights",
+      "Los Angeles - Lafayette Square",
+      "Los Angeles - Longwood",
+      "Los Angeles - Regent Square",
+      "Los Angeles - Reynier Village",
+      "Los Angeles - St Elmo Village",
+      "Los Angeles - Victoria Park",
+      "Los Angeles - Wellington Square",
+      "Unincorporated - Miracle Mile"
+    ]
+  },
+  {
+    "id": "LA-CENTRAL-LA-OTHER",
+    "name": "Central LA (other areas)",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Historic Filipinotown",
+      "Los Angeles - Temple-Beaudry",
+      "Los Angeles - Westlake",
+      "Los Angeles - Pico-Union",
+      "Los Angeles - Harvard Heights"
+    ]
+  },
+  {
+    "id": "LA-NORTHEAST-LA-OTHER",
+    "name": "Northeast LA (other areas)",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Atwater Village",
+      "Los Angeles - Eagle Rock",
+      "Los Angeles - El Sereno",
+      "Los Angeles - Elysian Valley",
+      "Los Angeles - Glassell Park",
+      "Los Angeles - Lincoln Heights",
+      "Los Angeles - Mt. Washington",
+      "Los Angeles - University Hills"
+    ]
+  },
+  {
+    "id": "LA-HIGHLAND-PARK",
+    "name": "Highland Park",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Highland Park"
+    ]
+  },
+  {
+    "id": "LA-BOYLE-HEIGHTS",
+    "name": "Boyle Heights",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Boyle Heights"
+    ]
+  },
+  {
+    "id": "LA-USC-EXPOSITION-PARK-AND-WEST-ADAMS",
+    "name": "USC, Exposition Park & West Adams",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Exposition Park",
+      "Los Angeles - University Park",
+      "Los Angeles - Adams-Normandie",
+      "Los Angeles - Jefferson Park",
+      "Los Angeles - West Adams"
+    ]
+  },
+  {
+    "id": "LA-BALDWIN-HILLS-AND-CRENSHAW",
+    "name": "Baldwin Hills & Crenshaw",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Crenshaw District",
+      "Los Angeles - Leimert Park",
+      "Los Angeles - Baldwin Hills",
+      "Los Angeles - View Heights",
+      "Unincorporated - Ladera Heights",
+      "Unincorporated - View Park/Windsor Hills"
+    ]
+  },
+  {
+    "id": "LA-WATTS",
+    "name": "Watts",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Watts"
+    ]
+  },
+  {
+    "id": "LA-SOUTH-LA-OTHER",
+    "name": "South LA (other areas)",
+    "parent": "Metro",
+    "members": [
+      "Los Angeles - Central",
+      "Los Angeles - Century Palms/Cove",
+      "Los Angeles - Figueroa Park Square",
+      "Los Angeles - Florence-Firestone",
+      "Los Angeles - Gramercy Place",
+      "Los Angeles - Green Meadows",
+      "Los Angeles - Harvard Park",
+      "Los Angeles - Hyde Park",
+      "Los Angeles - Manchester Square",
+      "Los Angeles - South Park",
+      "Los Angeles - Vermont Knolls",
+      "Los Angeles - Vermont Square",
+      "Los Angeles - Vermont Vista",
+      "Los Angeles - Vernon Central",
+      "Los Angeles - West Vernon",
+      "Unincorporated - Athens Village",
+      "Unincorporated - Athens-Westmont",
+      "Unincorporated - Florence-Firestone",
+      "Unincorporated - Rosewood",
+      "Unincorporated - Rosewood/East Gardena",
+      "Unincorporated - Rosewood/West Rancho Dominguez",
+      "Unincorporated - Walnut Park",
+      "Unincorporated - West Rancho Dominguez",
+      "Unincorporated - Willowbrook"
+    ]
+  },
+  {
+    "id": "LA-WESTWOOD",
+    "name": "Westwood",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Westwood"
+    ]
+  },
+  {
+    "id": "LA-BRENTWOOD",
+    "name": "Brentwood",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Brentwood",
+      "Los Angeles - Mandeville Canyon"
+    ]
+  },
+  {
+    "id": "LA-BEL-AIR-AND-BEVERLY-CREST",
+    "name": "Bel Air & Beverly Crest",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Bel Air",
+      "Los Angeles - Beverly Crest",
+      "Unincorporated - Franklin Canyon"
+    ]
+  },
+  {
+    "id": "LA-PACIFIC-PALISADES",
+    "name": "Pacific Palisades",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Pacific Palisades",
+      "Los Angeles - Palisades Highlands"
+    ]
+  },
+  {
+    "id": "LA-VENICE",
+    "name": "Venice",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Venice",
+      "Los Angeles - Marina Peninsula",
+      "Los Angeles - Del Rey"
+    ]
+  },
+  {
+    "id": "LA-CENTURY-CITY",
+    "name": "Century City",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Century City"
+    ]
+  },
+  {
+    "id": "LA-WESTCHESTER-LAX",
+    "name": "Westchester (LAX)",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Westchester",
+      "Los Angeles - Playa Del Rey",
+      "Los Angeles - Playa Vista"
+    ]
+  },
+  {
+    "id": "LA-WESTSIDE-OTHER",
+    "name": "Westside (other areas)",
+    "parent": "Westside",
+    "members": [
+      "Los Angeles - Beverlywood",
+      "Los Angeles - Cheviot Hills",
+      "Los Angeles - Mar Vista",
+      "Los Angeles - Palms",
+      "Los Angeles - Rancho Park",
+      "Los Angeles - West Los Angeles",
+      "Unincorporated - West LA",
+      "Unincorporated - Del Rey"
+    ]
+  },
+  {
+    "id": "LA-STUDIO-CITY-AND-UNIVERSAL-CITY",
+    "name": "Studio City & Universal City",
+    "parent": "San Fernando Valley",
+    "members": [
+      "Los Angeles - Studio City",
+      "Los Angeles - Toluca Lake",
+      "Los Angeles - Toluca Terrace",
+      "Los Angeles - Toluca Woods",
+      "Unincorporated - Universal City"
+    ]
+  },
+  {
+    "id": "LA-NORTH-HOLLYWOOD",
+    "name": "North Hollywood",
+    "parent": "San Fernando Valley",
+    "members": [
+      "Los Angeles - North Hollywood",
+      "Los Angeles - Valley Village"
+    ]
+  },
+  {
+    "id": "LA-SHERMAN-OAKS",
+    "name": "Sherman Oaks",
+    "parent": "San Fernando Valley",
+    "members": [
+      "Los Angeles - Sherman Oaks"
+    ]
+  },
+  {
+    "id": "LA-SAN-FERNANDO-VALLEY-OTHER",
+    "name": "San Fernando Valley (other areas)",
+    "parent": "San Fernando Valley",
+    "members": [
+      "Los Angeles - Arleta",
+      "Los Angeles - Canoga Park",
+      "Los Angeles - Chatsworth",
+      "Los Angeles - Encino",
+      "Los Angeles - Granada Hills",
+      "Los Angeles - Lake Balboa",
+      "Los Angeles - Lakeview Terrace",
+      "Los Angeles - Mission Hills",
+      "Los Angeles - North Hills",
+      "Los Angeles - Northridge",
+      "Los Angeles - Pacoima",
+      "Los Angeles - Panorama City",
+      "Los Angeles - Porter Ranch",
+      "Los Angeles - Reseda",
+      "Los Angeles - Reseda Ranch",
+      "Los Angeles - Shadow Hills",
+      "Los Angeles - Sun Valley",
+      "Los Angeles - Sunland",
+      "Los Angeles - Sylmar",
+      "Los Angeles - Tarzana",
+      "Los Angeles - Tujunga",
+      "Los Angeles - Valley Glen",
+      "Los Angeles - Van Nuys",
+      "Los Angeles - West Hills",
+      "Los Angeles - Winnetka",
+      "Los Angeles - Woodland Hills",
+      "City of San Fernando",
+      "Unincorporated - Kagel/Lopez Canyons",
+      "Unincorporated - Lake Manor",
+      "Unincorporated - Twin Lakes/Oat Mountain",
+      "Unincorporated - West Chatsworth",
+      "Unincorporated - Westhills"
+    ]
+  },
+  {
+    "id": "LA-SAN-PEDRO",
+    "name": "San Pedro",
+    "parent": "South Bay",
+    "members": [
+      "Los Angeles - San Pedro",
+      "Unincorporated - La Rambla"
+    ]
+  },
+  {
+    "id": "LA-HARBOR-AREA-OTHER",
+    "name": "LA Harbor Area (other areas)",
+    "parent": "South Bay",
+    "members": [
+      "Los Angeles - Wilmington",
+      "Los Angeles - Harbor City",
+      "Los Angeles - Harbor Gateway",
+      "Los Angeles - Harbor Pines"
+    ]
+  },
+  {
+    "id": "LA-SANTA-MONICA",
+    "name": "Santa Monica",
+    "parent": "Westside",
+    "members": [
+      "City of Santa Monica"
+    ]
+  },
+  {
+    "id": "LA-BEVERLY-HILLS",
+    "name": "Beverly Hills",
+    "parent": "Westside",
+    "members": [
+      "City of Beverly Hills"
+    ]
+  },
+  {
+    "id": "LA-WEST-HOLLYWOOD",
+    "name": "West Hollywood",
+    "parent": "Westside",
+    "members": [
+      "City of West Hollywood"
+    ]
+  },
+  {
+    "id": "LA-CULVER-CITY",
+    "name": "Culver City",
+    "parent": "Westside",
+    "members": [
+      "City of Culver City"
+    ]
+  },
+  {
+    "id": "LA-MALIBU",
+    "name": "Malibu",
+    "parent": "Santa Monica Mountains",
+    "members": [
+      "City of Malibu"
+    ]
+  },
+  {
+    "id": "LA-PASADENA",
+    "name": "Pasadena",
+    "parent": "West San Gabriel Valley",
+    "members": [
+      "City of Pasadena"
+    ]
+  },
+  {
+    "id": "LA-GLENDALE",
+    "name": "Glendale",
+    "parent": "San Fernando Valley",
+    "members": [
+      "City of Glendale"
+    ]
+  },
+  {
+    "id": "LA-BURBANK",
+    "name": "Burbank",
+    "parent": "San Fernando Valley",
+    "members": [
+      "City of Burbank"
+    ]
+  },
+  {
+    "id": "LA-INGLEWOOD",
+    "name": "Inglewood",
+    "parent": "South Bay",
+    "members": [
+      "City of Inglewood"
+    ]
+  },
+  {
+    "id": "LA-COMPTON",
+    "name": "Compton",
+    "parent": "Metro",
+    "members": [
+      "City of Compton"
+    ]
+  },
+  {
+    "id": "LA-LONG-BEACH-AND-SIGNAL-HILL",
+    "name": "Long Beach & Signal Hill",
+    "parent": "Gateway",
+    "members": [
+      "Long Beach - Bixby Knolls",
+      "Long Beach - Central",
+      "Long Beach - Downtown",
+      "Long Beach - Eastside",
+      "Long Beach - Harbor Industrial",
+      "Long Beach - Midshore",
+      "Long Beach - North Long Beach",
+      "Long Beach - Southeast",
+      "Long Beach - Westside",
+      "Long Beach - Wrigley",
+      "City of Signal Hill",
+      "Unincorporated - Long Beach"
+    ]
+  },
+  {
+    "id": "LA-EAST-LOS-ANGELES",
+    "name": "East Los Angeles",
+    "parent": "Metro",
+    "members": [
+      "Unincorporated - East Los Angeles"
+    ]
+  },
+  {
+    "id": "LA-MARINA-DEL-REY",
+    "name": "Marina del Rey",
+    "parent": "Westside",
+    "members": [
+      "Unincorporated - Marina del Rey"
+    ]
+  },
+  {
+    "id": "LA-BEACH-CITIES",
+    "name": "Beach Cities",
+    "parent": "South Bay",
+    "members": [
+      "City of Manhattan Beach",
+      "City of Hermosa Beach",
+      "City of Redondo Beach"
+    ]
+  },
+  {
+    "id": "LA-PALOS-VERDES-PENINSULA",
+    "name": "Palos Verdes Peninsula",
+    "parent": "South Bay",
+    "members": [
+      "City of Palos Verdes Estates",
+      "City of Rancho Palos Verdes",
+      "City of Rolling Hills",
+      "City of Rolling Hills Estates",
+      "Unincorporated - Palos Verdes Peninsula",
+      "Unincorporated - Westfield/Academy Hills"
+    ]
+  },
+  {
+    "id": "LA-CARSON",
+    "name": "Carson",
+    "parent": "South Bay",
+    "members": [
+      "City of Carson",
+      "Unincorporated - West Carson",
+      "Unincorporated - Rancho Dominguez"
+    ]
+  },
+  {
+    "id": "LA-SOUTH-BAY-OTHER",
+    "name": "South Bay (other areas)",
+    "parent": "South Bay",
+    "members": [
+      "City of El Segundo",
+      "City of Gardena",
+      "City of Hawthorne",
+      "City of Lawndale",
+      "City of Lomita",
+      "City of Torrance",
+      "Unincorporated - Del Aire",
+      "Unincorporated - El Camino Village",
+      "Unincorporated - Harbor Gateway",
+      "Unincorporated - Hawthorne",
+      "Unincorporated - Lennox",
+      "Unincorporated - Wiseburn"
+    ]
+  },
+  {
+    "id": "LA-GATEWAY-CITIES",
+    "name": "Gateway Cities",
+    "parent": "Gateway",
+    "members": [
+      "City of Artesia",
+      "City of Bell",
+      "City of Bell Gardens",
+      "City of Bellflower",
+      "City of Cerritos",
+      "City of Commerce",
+      "City of Cudahy",
+      "City of Downey",
+      "City of Hawaiian Gardens",
+      "City of Huntington Park",
+      "City of La Habra Heights",
+      "City of La Mirada",
+      "City of Lakewood",
+      "City of Lynwood",
+      "City of Maywood",
+      "City of Norwalk",
+      "City of Paramount",
+      "City of Pico Rivera",
+      "City of Santa Fe Springs",
+      "City of South Gate",
+      "City of Vernon",
+      "City of Whittier",
+      "Unincorporated - Bandini Islands",
+      "Unincorporated - Cerritos",
+      "Unincorporated - East Whittier",
+      "Unincorporated - La Habra Heights",
+      "Unincorporated - Lakewood",
+      "Unincorporated - Lynwood",
+      "Unincorporated - South Whittier",
+      "Unincorporated - Sunrise Village",
+      "Unincorporated - West Whittier/Los Nietos",
+      "Unincorporated - Whittier",
+      "Unincorporated - East Rancho Dominguez"
+    ]
+  },
+  {
+    "id": "LA-ALTADENA",
+    "name": "Altadena",
+    "parent": "West San Gabriel Valley",
+    "members": [
+      "Unincorporated - Altadena"
+    ]
+  },
+  {
+    "id": "LA-LA-CANADA-FLINTRIDGE-AND-LA-CRESCENTA",
+    "name": "La Cañada Flintridge & La Crescenta",
+    "parent": "West San Gabriel Valley",
+    "members": [
+      "City of La Canada Flintridge",
+      "Unincorporated - La Crescenta-Montrose"
+    ]
+  },
+  {
+    "id": "LA-WEST-SAN-GABRIEL-VALLEY-OTHER",
+    "name": "West San Gabriel Valley (other areas)",
+    "parent": "West San Gabriel Valley",
+    "members": [
+      "City of Alhambra",
+      "City of Arcadia",
+      "City of Bradbury",
+      "City of Duarte",
+      "City of El Monte",
+      "City of Irwindale",
+      "City of Monrovia",
+      "City of Montebello",
+      "City of Monterey Park",
+      "City of Rosemead",
+      "City of San Gabriel",
+      "City of San Marino",
+      "City of Sierra Madre",
+      "City of South El Monte",
+      "City of South Pasadena",
+      "City of Temple City",
+      "Unincorporated - Arcadia",
+      "Unincorporated - Duarte",
+      "Unincorporated - East Pasadena",
+      "Unincorporated - El Monte",
+      "Unincorporated - Kinneloa Mesa",
+      "Unincorporated - Monrovia",
+      "Unincorporated - Northeast San Gabriel",
+      "Unincorporated - San Pasqual",
+      "Unincorporated - South San Gabriel",
+      "Unincorporated - Whittier Narrows"
+    ]
+  },
+  {
+    "id": "LA-EAST-SAN-GABRIEL-VALLEY",
+    "name": "East San Gabriel Valley",
+    "parent": "East San Gabriel Valley",
+    "members": [
+      "City of Azusa",
+      "City of Baldwin Park",
+      "City of Claremont",
+      "City of Covina",
+      "City of Diamond Bar",
+      "City of Glendora",
+      "City of Industry",
+      "City of La Puente",
+      "City of La Verne",
+      "City of Pomona",
+      "City of San Dimas",
+      "City of Walnut",
+      "City of West Covina",
+      "Unincorporated - Avocado Heights",
+      "Unincorporated - Azusa",
+      "Unincorporated - Bassett",
+      "Unincorporated - Claremont",
+      "Unincorporated - Covina",
+      "Unincorporated - Covina (Charter Oak)",
+      "Unincorporated - East Covina",
+      "Unincorporated - Glendora",
+      "Unincorporated - Hacienda Heights",
+      "Unincorporated - La Verne",
+      "Unincorporated - North Whittier",
+      "Unincorporated - Padua Hills",
+      "Unincorporated - Pellissier Village",
+      "Unincorporated - Pomona",
+      "Unincorporated - Rowland Heights",
+      "Unincorporated - San Jose Hills",
+      "Unincorporated - South El Monte",
+      "Unincorporated - Valinda",
+      "Unincorporated - Walnut",
+      "Unincorporated - West Puente Valley"
+    ]
+  },
+  {
+    "id": "LA-SANTA-MONICA-MOUNTAINS-OTHER",
+    "name": "Santa Monica Mountains (other areas)",
+    "parent": "Santa Monica Mountains",
+    "members": [
+      "City of Agoura Hills",
+      "City of Calabasas",
+      "City of Hidden Hills",
+      "City of Westlake Village",
+      "Unincorporated - Santa Monica Mountains"
+    ]
+  },
+  {
+    "id": "LA-SANTA-CLARITA-VALLEY",
+    "name": "Santa Clarita Valley",
+    "parent": "Santa Clarita Valley",
+    "members": [
+      "City of Santa Clarita",
+      "Unincorporated - Agua Dulce",
+      "Unincorporated - Canyon Country",
+      "Unincorporated - Castaic",
+      "Unincorporated - Newhall",
+      "Unincorporated - Placerita Canyon",
+      "Unincorporated - San Francisquito Canyon/Bouquet Canyon",
+      "Unincorporated - Sand Canyon",
+      "Unincorporated - Saugus",
+      "Unincorporated - Saugus/Canyon Country",
+      "Unincorporated - Stevenson Ranch",
+      "Unincorporated - Val Verde",
+      "Unincorporated - Valencia"
+    ]
+  },
+  {
+    "id": "LA-ANGELES-NATIONAL-FOREST",
+    "name": "Angeles National Forest",
+    "parent": "Antelope Valley",
+    "members": [
+      "Unincorporated - Angeles National Forest",
+      "Los Angeles - Angeles National Forest"
+    ]
+  },
+  {
+    "id": "LA-ANTELOPE-VALLEY",
+    "name": "Antelope Valley",
+    "parent": "Antelope Valley",
+    "members": [
+      "City of Lancaster",
+      "City of Palmdale",
+      "Unincorporated - Acton",
+      "Unincorporated - Anaverde",
+      "Unincorporated - Bouquet Canyon",
+      "Unincorporated - Del Sur",
+      "Unincorporated - Desert View Highlands",
+      "Unincorporated - East Lancaster",
+      "Unincorporated - Elizabeth Lake",
+      "Unincorporated - Hi Vista",
+      "Unincorporated - Lake Hughes",
+      "Unincorporated - Lake Los Angeles",
+      "Unincorporated - Leona Valley",
+      "Unincorporated - Littlerock",
+      "Unincorporated - Littlerock/Juniper Hills",
+      "Unincorporated - Littlerock/Pearblossom",
+      "Unincorporated - Llano",
+      "Unincorporated - North Lancaster",
+      "Unincorporated - Palmdale",
+      "Unincorporated - Pearblossom/Llano",
+      "Unincorporated - Quartz Hill",
+      "Unincorporated - Roosevelt",
+      "Unincorporated - South Antelope Valley",
+      "Unincorporated - South Edwards",
+      "Unincorporated - Southeast Antelope Valley",
+      "Unincorporated - Sun Village",
+      "Unincorporated - West Antelope Valley",
+      "Unincorporated - White Fence Farms"
+    ]
+  },
+  {
+    "id": "LA-SANTA-CATALINA-ISLAND",
+    "name": "Santa Catalina Island",
+    "parent": "Coastal Islands",
+    "members": [
+      "City of Avalon",
+      "Unincorporated - Santa Catalina Island"
+    ]
+  }
+]

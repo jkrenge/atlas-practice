@@ -69,10 +69,11 @@ def challenge_places(entities):
             world.append({'id': f"city-NE-{p['NE_ID']}",
                           'name': ' '.join(f"{p['NAME_EN'] or p['NAME']}, {p['ADM0NAME']}".split()),
                           'coordinate': {'longitude': longitude, 'latitude': latitude}})
-    sights = [{'id': row['id'], 'name': row['name'], 'coordinate': coordinate(entities[row['qid']]),
-               'sourceURL': 'https://www.wikidata.org/wiki/' + row['qid']}
-              for row in read(CURATION / 'nyc-sights.json')]
-    return {'world-countries': world, 'nyc': sights}
+    def sights(city):
+        return [{'id': row['id'], 'name': row['name'], 'coordinate': coordinate(entities[row['qid']]),
+                 'sourceURL': 'https://www.wikidata.org/wiki/' + row['qid']}
+                for row in read(CURATION / f'{city}-sights.json')]
+    return {'world-countries': world, **{city: sights(city) for city in ['nyc', 'la', 'sf', 'bay-area']}}
 
 
 def main():

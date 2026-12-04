@@ -1,0 +1,156 @@
+[
+  {
+    "id": "BAY-SAN-FRANCISCO",
+    "name": "San Francisco",
+    "parent": "San Francisco",
+    "county": "San Francisco"
+  },
+  {
+    "id": "BAY-OAKLAND",
+    "name": "Oakland",
+    "parent": "Alameda",
+    "place": "0653000"
+  },
+  {
+    "id": "BAY-BERKELEY",
+    "name": "Berkeley",
+    "parent": "Alameda",
+    "place": "0606000"
+  },
+  {
+    "id": "BAY-ALAMEDA",
+    "name": "Alameda",
+    "parent": "Alameda",
+    "place": "0600562"
+  },
+  {
+    "id": "BAY-FREMONT",
+    "name": "Fremont",
+    "parent": "Alameda",
+    "place": "0626000"
+  },
+  {
+    "id": "BAY-SAN-JOSE",
+    "name": "San Jose",
+    "parent": "Santa Clara",
+    "place": "0668000"
+  },
+  {
+    "id": "BAY-PALO-ALTO",
+    "name": "Palo Alto",
+    "parent": "Santa Clara",
+    "place": "0655282"
+  },
+  {
+    "id": "BAY-STANFORD",
+    "name": "Stanford",
+    "parent": "Santa Clara",
+    "place": "0673906"
+  },
+  {
+    "id": "BAY-MOUNTAIN-VIEW",
+    "name": "Mountain View",
+    "parent": "Santa Clara",
+    "place": "0649670"
+  },
+  {
+    "id": "BAY-CUPERTINO",
+    "name": "Cupertino",
+    "parent": "Santa Clara",
+    "place": "0617610"
+  },
+  {
+    "id": "BAY-SUNNYVALE",
+    "name": "Sunnyvale",
+    "parent": "Santa Clara",
+    "place": "0677000"
+  },
+  {
+    "id": "BAY-SANTA-CLARA",
+    "name": "Santa Clara",
+    "parent": "Santa Clara",
+    "place": "0669084"
+  },
+  {
+    "id": "BAY-MENLO-PARK",
+    "name": "Menlo Park",
+    "parent": "San Mateo",
+    "place": "0646870"
+  },
+  {
+    "id": "BAY-REDWOOD-CITY",
+    "name": "Redwood City",
+    "parent": "San Mateo",
+    "place": "0660102"
+  },
+  {
+    "id": "BAY-SAUSALITO",
+    "name": "Sausalito",
+    "parent": "Marin",
+    "place": "0670364"
+  },
+  {
+    "id": "BAY-MILL-VALLEY",
+    "name": "Mill Valley",
+    "parent": "Marin",
+    "place": "0647710"
+  },
+  {
+    "id": "BAY-TIBURON",
+    "name": "Tiburon",
+    "parent": "Marin",
+    "place": "0678666"
+  },
+  {
+    "id": "BAY-ALAMEDA-OTHER",
+    "name": "Alameda County (other areas)",
+    "parent": "Alameda",
+    "county": "Alameda",
+    "remainder": true
+  },
+  {
+    "id": "BAY-SANTA-CLARA-OTHER",
+    "name": "Santa Clara County (other areas)",
+    "parent": "Santa Clara",
+    "county": "Santa Clara",
+    "remainder": true
+  },
+  {
+    "id": "BAY-SAN-MATEO-OTHER",
+    "name": "San Mateo County (other areas)",
+    "parent": "San Mateo",
+    "county": "San Mateo",
+    "remainder": true
+  },
+  {
+    "id": "BAY-MARIN-OTHER",
+    "name": "Marin County (other areas)",
+    "parent": "Marin",
+    "county": "Marin",
+    "remainder": true
+  },
+  {
+    "id": "BAY-CONTRA-COSTA",
+    "name": "Contra Costa County",
+    "parent": "Contra Costa",
+    "county": "Contra Costa"
+  },
+  {
+    "id": "BAY-NAPA",
+    "name": "Napa County",
+    "parent": "Napa",
+    "county": "Napa"
+  },
+  {
+    "id": "BAY-SONOMA",
+    "name": "Sonoma County",
+    "parent": "Sonoma",
+    "county": "Sonoma"
+  },
+  {
+    "id": "BAY-SOLANO",
+    "name": "Solano County",
+    "parent": "Solano",
+    "county": "Solano"
+  }
+]

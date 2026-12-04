@@ -1,0 +1,266 @@
+[
+  {
+    "id": "bay-area-sight-golden-gate-bridge",
+    "name": "Golden Gate Bridge",
+    "wiki": "Golden Gate Bridge",
+    "qid": "Q44440"
+  },
+  {
+    "id": "bay-area-sight-alcatraz",
+    "name": "Alcatraz",
+    "wiki": "Alcatraz Island",
+    "qid": "Q131354"
+  },
+  {
+    "id": "bay-area-sight-bay-bridge",
+    "name": "Bay Bridge",
+    "wiki": "San Francisco–Oakland Bay Bridge",
+    "qid": "Q771404"
+  },
+  {
+    "id": "bay-area-sight-coit-tower",
+    "name": "Coit Tower",
+    "wiki": "Coit Tower",
+    "qid": "Q1107297"
+  },
+  {
+    "id": "bay-area-sight-oracle-park",
+    "name": "Oracle Park",
+    "wiki": "Oracle Park",
+    "qid": "Q298585"
+  },
+  {
+    "id": "bay-area-sight-fisherman-s-wharf",
+    "name": "Fisherman's Wharf",
+    "wiki": "Fisherman's Wharf, San Francisco",
+    "qid": "Q1324280"
+  },
+  {
+    "id": "bay-area-sight-stanford-university",
+    "name": "Stanford University",
+    "wiki": "Stanford University",
+    "qid": "Q41506"
+  },
+  {
+    "id": "bay-area-sight-uc-berkeley",
+    "name": "UC Berkeley",
+    "wiki": "University of California, Berkeley",
+    "qid": "Q168756"
+  },
+  {
+    "id": "bay-area-sight-apple-park",
+    "name": "Apple Park",
+    "wiki": "Apple Park",
+    "qid": "Q22041180"
+  },
+  {
+    "id": "bay-area-sight-googleplex",
+    "name": "Googleplex",
+    "wiki": "Googleplex",
+    "qid": "Q694178"
+  },
+  {
+    "id": "bay-area-sight-computer-history-museum",
+    "name": "Computer History Museum",
+    "wiki": "Computer History Museum",
+    "qid": "Q964035"
+  },
+  {
+    "id": "bay-area-sight-levi-s-stadium",
+    "name": "Levi's Stadium",
+    "wiki": "Levi's Stadium",
+    "qid": "Q7419343"
+  },
+  {
+    "id": "bay-area-sight-sap-center",
+    "name": "SAP Center",
+    "wiki": "SAP Center",
+    "qid": "Q261863"
+  },
+  {
+    "id": "bay-area-sight-winchester-mystery-house",
+    "name": "Winchester Mystery House",
+    "wiki": "Winchester Mystery House",
+    "qid": "Q608039"
+  },
+  {
+    "id": "bay-area-sight-lick-observatory",
+    "name": "Lick Observatory",
+    "wiki": "Lick Observatory",
+    "qid": "Q461613"
+  },
+  {
+    "id": "bay-area-sight-mount-diablo",
+    "name": "Mount Diablo",
+    "wiki": "Mount Diablo",
+    "qid": "Q13359059"
+  },
+  {
+    "id": "bay-area-sight-muir-woods-national-monument",
+    "name": "Muir Woods National Monument",
+    "wiki": "Muir Woods National Monument",
+    "qid": "Q1195839"
+  },
+  {
+    "id": "bay-area-sight-point-reyes-lighthouse",
+    "name": "Point Reyes Lighthouse",
+    "wiki": "Point Reyes Lighthouse",
+    "qid": "Q779685"
+  },
+  {
+    "id": "bay-area-sight-mount-tamalpais",
+    "name": "Mount Tamalpais",
+    "wiki": "Mount Tamalpais",
+    "qid": "Q785665"
+  },
+  {
+    "id": "bay-area-sight-angel-island",
+    "name": "Angel Island",
+    "wiki": "Angel Island (California)",
+    "qid": "Q531734"
+  },
+  {
+    "id": "bay-area-sight-sonoma-plaza",
+    "name": "Sonoma Plaza",
+    "wiki": "Sonoma Plaza",
+    "qid": "Q7562188"
+  },
+  {
+    "id": "bay-area-sight-charles-m-schulz-museum",
+    "name": "Charles M. Schulz Museum",
+    "wiki": "Charles M. Schulz Museum and Research Center",
+    "qid": "Q657915"
+  },
+  {
+    "id": "bay-area-sight-jack-london-state-historic-park",
+    "name": "Jack London State Historic Park",
+    "wiki": "Jack London State Historic Park",
+    "qid": "Q6113737"
+  },
+  {
+    "id": "bay-area-sight-lake-merritt",
+    "name": "Lake Merritt",
+    "wiki": "Lake Merritt",
+    "qid": "Q3623431"
+  },
+  {
+    "id": "bay-area-sight-jack-london-square",
+    "name": "Jack London Square",
+    "wiki": "Jack London Square",
+    "qid": "Q1833634"
+  },
+  {
+    "id": "bay-area-sight-uss-hornet-museum",
+    "name": "USS Hornet Museum",
+    "wiki": "USS Hornet Sea, Air & Space Museum",
+    "qid": "Q7870256"
+  },
+  {
+    "id": "bay-area-sight-oakland-airport",
+    "name": "Oakland Airport",
+    "wiki": "Oakland San Francisco Bay Airport",
+    "qid": "Q1165584"
+  },
+  {
+    "id": "bay-area-sight-sfo",
+    "name": "SFO",
+    "wiki": "San Francisco International Airport",
+    "qid": "Q8688"
+  },
+  {
+    "id": "bay-area-sight-san-jose-airport",
+    "name": "San Jose Airport",
+    "wiki": "San Jose International Airport",
+    "qid": "Q1257392"
+  },
+  {
+    "id": "bay-area-sight-pigeon-point-lighthouse",
+    "name": "Pigeon Point Lighthouse",
+    "wiki": "Pigeon Point Lighthouse",
+    "qid": "Q7193314"
+  },
+  {
+    "id": "bay-area-sight-filoli",
+    "name": "Filoli",
+    "wiki": "Filoli",
+    "qid": "Q478408"
+  },
+  {
+    "id": "bay-area-sight-california-s-great-america",
+    "name": "California's Great America",
+    "wiki": "California's Great America",
+    "qid": "Q987756"
+  },
+  {
+    "id": "bay-area-sight-six-flags-discovery-kingdom",
+    "name": "Six Flags Discovery Kingdom",
+    "wiki": "Six Flags Discovery Kingdom",
+    "qid": "Q2001885"
+  },
+  {
+    "id": "bay-area-sight-hangar-one-moffett-field",
+    "name": "Hangar One (Moffett Field)",
+    "wiki": "Hangar One (Moffett Federal Airfield)",
+    "qid": "Q5647905"
+  },
+  {
+    "id": "bay-area-sight-mission-santa-clara",
+    "name": "Mission Santa Clara",
+    "wiki": "Mission Santa Clara de Asís",
+    "qid": "Q195381"
+  },
+  {
+    "id": "bay-area-sight-tesla-factory",
+    "name": "Tesla Factory",
+    "wiki": "Tesla Fremont Factory",
+    "qid": "Q7705509"
+  },
+  {
+    "id": "bay-area-sight-lawrence-livermore-national-laboratory",
+    "name": "Lawrence Livermore National Laboratory",
+    "wiki": "Lawrence Livermore National Laboratory",
+    "qid": "Q519826"
+  },
+  {
+    "id": "bay-area-sight-mare-island-naval-shipyard",
+    "name": "Mare Island Naval Shipyard",
+    "wiki": "Mare Island Naval Shipyard",
+    "qid": "Q657784"
+  },
+  {
+    "id": "bay-area-sight-travis-air-force-base",
+    "name": "Travis Air Force Base",
+    "wiki": "Travis Air Force Base",
+    "qid": "Q3497425"
+  },
+  {
+    "id": "bay-area-sight-point-bonita-lighthouse",
+    "name": "Point Bonita Lighthouse",
+    "wiki": "Point Bonita Lighthouse",
+    "qid": "Q2100738"
+  },
+  {
+    "id": "bay-area-sight-bodega-bay",
+    "name": "Bodega Bay",
+    "wiki": "Bodega Bay, California",
+    "qid": "Q889411"
+  },
+  {
+    "id": "bay-area-sight-half-moon-bay",
+    "name": "Half Moon Bay",
+    "wiki": "Half Moon Bay, California",
+    "qid": "Q983652"
+  },
+  {
+    "id": "bay-area-sight-sausalito",
+    "name": "Sausalito",
+    "wiki": "Sausalito, California",
+    "qid": "Q828729"
+  },
+  {
+    "id": "bay-area-sight-calistoga",
+    "name": "Calistoga",
+    "wiki": "Calistoga, California",
+    "qid": "Q983598"
+  }
+]

@@ -5079,6 +5079,1317 @@
         },
         "sourceURL": "https://www.wikidata.org/wiki/Q4193914"
       }
+    ],
+    "la": [
+      {
+        "id": "la-sight-hollywood-sign",
+        "name": "Hollywood Sign",
+        "coordinate": {
+          "longitude": -118.32169444444,
+          "latitude": 34.134102777778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q180376"
+      },
+      {
+        "id": "la-sight-griffith-observatory",
+        "name": "Griffith Observatory",
+        "coordinate": {
+          "longitude": -118.30036944444,
+          "latitude": 34.118561111111
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q575901"
+      },
+      {
+        "id": "la-sight-hollywood-walk-of-fame",
+        "name": "Hollywood Walk of Fame",
+        "coordinate": {
+          "longitude": -118.34496666667,
+          "latitude": 34.1014
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q71719"
+      },
+      {
+        "id": "la-sight-tcl-chinese-theatre",
+        "name": "TCL Chinese Theatre",
+        "coordinate": {
+          "longitude": -118.34083333333334,
+          "latitude": 34.10194444444444
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1122565"
+      },
+      {
+        "id": "la-sight-dolby-theatre",
+        "name": "Dolby Theatre",
+        "coordinate": {
+          "longitude": -118.34027777778,
+          "latitude": 34.102777777778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q180615"
+      },
+      {
+        "id": "la-sight-capitol-records-building",
+        "name": "Capitol Records Building",
+        "coordinate": {
+          "longitude": -118.326,
+          "latitude": 34.1031
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2937482"
+      },
+      {
+        "id": "la-sight-hollywood-bowl",
+        "name": "Hollywood Bowl",
+        "coordinate": {
+          "longitude": -118.33888888889,
+          "latitude": 34.112777777778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q976218"
+      },
+      {
+        "id": "la-sight-hollywood-forever-cemetery",
+        "name": "Hollywood Forever Cemetery",
+        "coordinate": {
+          "longitude": -118.319444,
+          "latitude": 34.088889
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1624932"
+      },
+      {
+        "id": "la-sight-runyon-canyon-park",
+        "name": "Runyon Canyon Park",
+        "coordinate": {
+          "longitude": -118.35,
+          "latitude": 34.11
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q7380156"
+      },
+      {
+        "id": "la-sight-chateau-marmont",
+        "name": "Chateau Marmont",
+        "coordinate": {
+          "longitude": -118.3684,
+          "latitude": 34.0982
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q741123"
+      },
+      {
+        "id": "la-sight-whisky-a-go-go",
+        "name": "Whisky a Go Go",
+        "coordinate": {
+          "longitude": -118.38555555556,
+          "latitude": 34.090555555556
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1277567"
+      },
+      {
+        "id": "la-sight-rodeo-drive",
+        "name": "Rodeo Drive",
+        "coordinate": {
+          "longitude": -118.40298888889,
+          "latitude": 34.069230555556
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1156726"
+      },
+      {
+        "id": "la-sight-the-beverly-hills-hotel",
+        "name": "The Beverly Hills Hotel",
+        "coordinate": {
+          "longitude": -118.41348837631544,
+          "latitude": 34.0818927282333
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2021533"
+      },
+      {
+        "id": "la-sight-getty-center",
+        "name": "Getty Center",
+        "coordinate": {
+          "longitude": -118.475,
+          "latitude": 34.0775
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q29247"
+      },
+      {
+        "id": "la-sight-getty-villa",
+        "name": "Getty Villa",
+        "coordinate": {
+          "longitude": -118.565,
+          "latitude": 34.045
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q180401"
+      },
+      {
+        "id": "la-sight-lacma",
+        "name": "LACMA",
+        "coordinate": {
+          "longitude": -118.35916666666667,
+          "latitude": 34.06333333333333
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1641836"
+      },
+      {
+        "id": "la-sight-la-brea-tar-pits",
+        "name": "La Brea Tar Pits",
+        "coordinate": {
+          "longitude": -118.355833,
+          "latitude": 34.063056
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1147168"
+      },
+      {
+        "id": "la-sight-petersen-automotive-museum",
+        "name": "Petersen Automotive Museum",
+        "coordinate": {
+          "longitude": -118.361034,
+          "latitude": 34.062472
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2358105"
+      },
+      {
+        "id": "la-sight-farmers-market",
+        "name": "Farmers Market",
+        "coordinate": {
+          "longitude": -118.36027777778,
+          "latitude": 34.0725
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q5435793"
+      },
+      {
+        "id": "la-sight-santa-monica-pier",
+        "name": "Santa Monica Pier",
+        "coordinate": {
+          "longitude": -118.49861111111,
+          "latitude": 34.008611111111
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q595439"
+      },
+      {
+        "id": "la-sight-venice-canals",
+        "name": "Venice Canals",
+        "coordinate": {
+          "longitude": -118.465278,
+          "latitude": 33.983611
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q7919977"
+      },
+      {
+        "id": "la-sight-ucla",
+        "name": "UCLA",
+        "coordinate": {
+          "longitude": -118.44277777777778,
+          "latitude": 34.07222222222222
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q174710"
+      },
+      {
+        "id": "la-sight-lax",
+        "name": "LAX",
+        "coordinate": {
+          "longitude": -118.408056,
+          "latitude": 33.9425
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q8731"
+      },
+      {
+        "id": "la-sight-sofi-stadium",
+        "name": "SoFi Stadium",
+        "coordinate": {
+          "longitude": -118.338,
+          "latitude": 33.9504
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q19520501"
+      },
+      {
+        "id": "la-sight-kia-forum",
+        "name": "Kia Forum",
+        "coordinate": {
+          "longitude": -118.342,
+          "latitude": 33.95821
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q639129"
+      },
+      {
+        "id": "la-sight-randy-s-donuts",
+        "name": "Randy's Donuts",
+        "coordinate": {
+          "longitude": -118.370355,
+          "latitude": 33.961773
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2130840"
+      },
+      {
+        "id": "la-sight-dodger-stadium",
+        "name": "Dodger Stadium",
+        "coordinate": {
+          "longitude": -118.24,
+          "latitude": 34.073611111111
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q247420"
+      },
+      {
+        "id": "la-sight-crypto-com-arena",
+        "name": "Crypto.com Arena",
+        "coordinate": {
+          "longitude": -118.26722222222,
+          "latitude": 34.043055555556
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q186080"
+      },
+      {
+        "id": "la-sight-walt-disney-concert-hall",
+        "name": "Walt Disney Concert Hall",
+        "coordinate": {
+          "longitude": -118.25,
+          "latitude": 34.055277777778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q474326"
+      },
+      {
+        "id": "la-sight-the-broad",
+        "name": "The Broad",
+        "coordinate": {
+          "longitude": -118.25055555555555,
+          "latitude": 34.05444444444444
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q17060100"
+      },
+      {
+        "id": "la-sight-union-station",
+        "name": "Union Station",
+        "coordinate": {
+          "longitude": -118.235,
+          "latitude": 34.0551
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q198019"
+      },
+      {
+        "id": "la-sight-los-angeles-city-hall",
+        "name": "Los Angeles City Hall",
+        "coordinate": {
+          "longitude": -118.243,
+          "latitude": 34.0536
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q368489"
+      },
+      {
+        "id": "la-sight-olvera-street",
+        "name": "Olvera Street",
+        "coordinate": {
+          "longitude": -118.238,
+          "latitude": 34.0575
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q784575"
+      },
+      {
+        "id": "la-sight-grand-central-market",
+        "name": "Grand Central Market",
+        "coordinate": {
+          "longitude": -118.249063,
+          "latitude": 34.050812
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q136955229"
+      },
+      {
+        "id": "la-sight-bradbury-building",
+        "name": "Bradbury Building",
+        "coordinate": {
+          "longitude": -118.247834,
+          "latitude": 34.050526
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q495106"
+      },
+      {
+        "id": "la-sight-los-angeles-memorial-coliseum",
+        "name": "Los Angeles Memorial Coliseum",
+        "coordinate": {
+          "longitude": -118.287778,
+          "latitude": 34.014167
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q849784"
+      },
+      {
+        "id": "la-sight-natural-history-museum",
+        "name": "Natural History Museum",
+        "coordinate": {
+          "longitude": -118.288781,
+          "latitude": 34.016989
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2502709"
+      },
+      {
+        "id": "la-sight-usc",
+        "name": "USC",
+        "coordinate": {
+          "longitude": -118.285278,
+          "latitude": 34.021667
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q4614"
+      },
+      {
+        "id": "la-sight-watts-towers",
+        "name": "Watts Towers",
+        "coordinate": {
+          "longitude": -118.241047,
+          "latitude": 33.938739
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q445256"
+      },
+      {
+        "id": "la-sight-greek-theatre",
+        "name": "Greek Theatre",
+        "coordinate": {
+          "longitude": -118.29611111111112,
+          "latitude": 34.11972222222222
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q5601897"
+      },
+      {
+        "id": "la-sight-los-angeles-zoo",
+        "name": "Los Angeles Zoo",
+        "coordinate": {
+          "longitude": -118.284,
+          "latitude": 34.1481
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1370924"
+      },
+      {
+        "id": "la-sight-universal-studios-hollywood",
+        "name": "Universal Studios Hollywood",
+        "coordinate": {
+          "longitude": -118.3539,
+          "latitude": 34.13585556
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1337576"
+      },
+      {
+        "id": "la-sight-warner-bros-studios",
+        "name": "Warner Bros. Studios",
+        "coordinate": {
+          "longitude": -118.337561,
+          "latitude": 34.148697
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q16683162"
+      },
+      {
+        "id": "la-sight-hollywood-burbank-airport",
+        "name": "Hollywood Burbank Airport",
+        "coordinate": {
+          "longitude": -118.35861111111,
+          "latitude": 34.200555555556
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q598817"
+      },
+      {
+        "id": "la-sight-rose-bowl",
+        "name": "Rose Bowl",
+        "coordinate": {
+          "longitude": -118.1675,
+          "latitude": 34.16138888888889
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q582280"
+      },
+      {
+        "id": "la-sight-caltech",
+        "name": "Caltech",
+        "coordinate": {
+          "longitude": -118.1244,
+          "latitude": 34.1385
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q161562"
+      },
+      {
+        "id": "la-sight-the-huntington",
+        "name": "The Huntington",
+        "coordinate": {
+          "longitude": -118.1125,
+          "latitude": 34.12916666666667
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1400558"
+      },
+      {
+        "id": "la-sight-mission-san-gabriel",
+        "name": "Mission San Gabriel",
+        "coordinate": {
+          "longitude": -118.10666666666667,
+          "latitude": 34.096666666666664
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1939046"
+      },
+      {
+        "id": "la-sight-mount-wilson-observatory",
+        "name": "Mount Wilson Observatory",
+        "coordinate": {
+          "longitude": -118.05719444444,
+          "latitude": 34.225027777778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q466863"
+      },
+      {
+        "id": "la-sight-aquarium-of-the-pacific",
+        "name": "Aquarium of the Pacific",
+        "coordinate": {
+          "longitude": -118.19692,
+          "latitude": 33.76216
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q4782759"
+      },
+      {
+        "id": "la-sight-point-fermin-light",
+        "name": "Point Fermin Light",
+        "coordinate": {
+          "longitude": -118.294,
+          "latitude": 33.7054
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q7208023"
+      },
+      {
+        "id": "la-sight-pepperdine-university",
+        "name": "Pepperdine University",
+        "coordinate": {
+          "longitude": -118.70758055556,
+          "latitude": 34.038683333333
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q117876"
+      },
+      {
+        "id": "la-sight-six-flags-magic-mountain",
+        "name": "Six Flags Magic Mountain",
+        "coordinate": {
+          "longitude": -118.597,
+          "latitude": 34.4238
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1515080"
+      },
+      {
+        "id": "la-sight-vasquez-rocks",
+        "name": "Vasquez Rocks",
+        "coordinate": {
+          "longitude": -118.317,
+          "latitude": 34.4799
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q3554948"
+      },
+      {
+        "id": "la-sight-catalina-casino",
+        "name": "Catalina Casino",
+        "coordinate": {
+          "longitude": -118.32601,
+          "latitude": 33.34887
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q5051257"
+      }
+    ],
+    "sf": [
+      {
+        "id": "sf-sight-golden-gate-bridge",
+        "name": "Golden Gate Bridge",
+        "coordinate": {
+          "longitude": -122.47861111111,
+          "latitude": 37.819722222222
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q44440"
+      },
+      {
+        "id": "sf-sight-alcatraz",
+        "name": "Alcatraz",
+        "coordinate": {
+          "longitude": -122.4228329,
+          "latitude": 37.8267199
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q131354"
+      },
+      {
+        "id": "sf-sight-pier-39",
+        "name": "Pier 39",
+        "coordinate": {
+          "longitude": -122.410357,
+          "latitude": 37.809992
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1856083"
+      },
+      {
+        "id": "sf-sight-ghirardelli-square",
+        "name": "Ghirardelli Square",
+        "coordinate": {
+          "longitude": -122.421794,
+          "latitude": 37.805703
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q5556730"
+      },
+      {
+        "id": "sf-sight-lombard-street",
+        "name": "Lombard Street",
+        "coordinate": {
+          "longitude": -122.41888888889,
+          "latitude": 37.801944444444
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q930276"
+      },
+      {
+        "id": "sf-sight-coit-tower",
+        "name": "Coit Tower",
+        "coordinate": {
+          "longitude": -122.405833,
+          "latitude": 37.8025
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1107297"
+      },
+      {
+        "id": "sf-sight-transamerica-pyramid",
+        "name": "Transamerica Pyramid",
+        "coordinate": {
+          "longitude": -122.402748,
+          "latitude": 37.795135
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q216865"
+      },
+      {
+        "id": "sf-sight-salesforce-tower",
+        "name": "Salesforce Tower",
+        "coordinate": {
+          "longitude": -122.397,
+          "latitude": 37.7899
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q14684154"
+      },
+      {
+        "id": "sf-sight-ferry-building",
+        "name": "Ferry Building",
+        "coordinate": {
+          "longitude": -122.39361111111111,
+          "latitude": 37.79555555555555
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1408117"
+      },
+      {
+        "id": "sf-sight-union-square",
+        "name": "Union Square",
+        "coordinate": {
+          "longitude": -122.4075,
+          "latitude": 37.788055555556
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q527972"
+      },
+      {
+        "id": "sf-sight-grace-cathedral",
+        "name": "Grace Cathedral",
+        "coordinate": {
+          "longitude": -122.413,
+          "latitude": 37.7919
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q3082361"
+      },
+      {
+        "id": "sf-sight-alamo-square-painted-ladies",
+        "name": "Alamo Square (Painted Ladies)",
+        "coordinate": {
+          "longitude": -122.43470833333,
+          "latitude": 37.776383333333
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1855438"
+      },
+      {
+        "id": "sf-sight-san-francisco-city-hall",
+        "name": "San Francisco City Hall",
+        "coordinate": {
+          "longitude": -122.41927777777778,
+          "latitude": 37.77927777777778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1093944"
+      },
+      {
+        "id": "sf-sight-war-memorial-opera-house",
+        "name": "War Memorial Opera House",
+        "coordinate": {
+          "longitude": -122.421,
+          "latitude": 37.7786
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2915772"
+      },
+      {
+        "id": "sf-sight-asian-art-museum",
+        "name": "Asian Art Museum",
+        "coordinate": {
+          "longitude": -122.416199,
+          "latitude": 37.780164
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q727277"
+      },
+      {
+        "id": "sf-sight-oracle-park",
+        "name": "Oracle Park",
+        "coordinate": {
+          "longitude": -122.38944444444,
+          "latitude": 37.778333333333
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q298585"
+      },
+      {
+        "id": "sf-sight-chase-center",
+        "name": "Chase Center",
+        "coordinate": {
+          "longitude": -122.38738888888889,
+          "latitude": 37.767833333333336
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q15262098"
+      },
+      {
+        "id": "sf-sight-sfmoma",
+        "name": "SFMOMA",
+        "coordinate": {
+          "longitude": -122.401051,
+          "latitude": 37.785718
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q913672"
+      },
+      {
+        "id": "sf-sight-yerba-buena-gardens",
+        "name": "Yerba Buena Gardens",
+        "coordinate": {
+          "longitude": -122.403,
+          "latitude": 37.7856
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2600143"
+      },
+      {
+        "id": "sf-sight-palace-of-fine-arts",
+        "name": "Palace of Fine Arts",
+        "coordinate": {
+          "longitude": -122.448333,
+          "latitude": 37.802778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q966263"
+      },
+      {
+        "id": "sf-sight-crissy-field",
+        "name": "Crissy Field",
+        "coordinate": {
+          "longitude": -122.46,
+          "latitude": 37.8042
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q5186096"
+      },
+      {
+        "id": "sf-sight-fort-point",
+        "name": "Fort Point",
+        "coordinate": {
+          "longitude": -122.47722222,
+          "latitude": 37.81055556
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1438659"
+      },
+      {
+        "id": "sf-sight-golden-gate-park",
+        "name": "Golden Gate Park",
+        "coordinate": {
+          "longitude": -122.47694444444,
+          "latitude": 37.769722222222
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q635559"
+      },
+      {
+        "id": "sf-sight-california-academy-of-sciences",
+        "name": "California Academy of Sciences",
+        "coordinate": {
+          "longitude": -122.46638888889,
+          "latitude": 37.77
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q965731"
+      },
+      {
+        "id": "sf-sight-de-young-museum",
+        "name": "de Young Museum",
+        "coordinate": {
+          "longitude": -122.468676,
+          "latitude": 37.771469
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1470276"
+      },
+      {
+        "id": "sf-sight-japanese-tea-garden",
+        "name": "Japanese Tea Garden",
+        "coordinate": {
+          "longitude": -122.47,
+          "latitude": 37.7701
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q3270367"
+      },
+      {
+        "id": "sf-sight-twin-peaks",
+        "name": "Twin Peaks",
+        "coordinate": {
+          "longitude": -122.448,
+          "latitude": 37.7516
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1344297"
+      },
+      {
+        "id": "sf-sight-sutro-baths",
+        "name": "Sutro Baths",
+        "coordinate": {
+          "longitude": -122.51361111111,
+          "latitude": 37.78
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q3505806"
+      },
+      {
+        "id": "sf-sight-cliff-house",
+        "name": "Cliff House",
+        "coordinate": {
+          "longitude": -122.514,
+          "latitude": 37.7784
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q863464"
+      },
+      {
+        "id": "sf-sight-legion-of-honor",
+        "name": "Legion of Honor",
+        "coordinate": {
+          "longitude": -122.500842,
+          "latitude": 37.784466
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2468251"
+      },
+      {
+        "id": "sf-sight-mission-dolores",
+        "name": "Mission Dolores",
+        "coordinate": {
+          "longitude": -122.427,
+          "latitude": 37.7644
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1000321"
+      },
+      {
+        "id": "sf-sight-mission-dolores-park",
+        "name": "Mission Dolores Park",
+        "coordinate": {
+          "longitude": -122.4275,
+          "latitude": 37.758333333333
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q11519"
+      },
+      {
+        "id": "sf-sight-castro-theatre",
+        "name": "Castro Theatre",
+        "coordinate": {
+          "longitude": -122.435,
+          "latitude": 37.762
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2941518"
+      },
+      {
+        "id": "sf-sight-lands-end",
+        "name": "Lands End",
+        "coordinate": {
+          "longitude": -122.5055279,
+          "latitude": 37.7877074
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q6484999"
+      },
+      {
+        "id": "sf-sight-ocean-beach",
+        "name": "Ocean Beach",
+        "coordinate": {
+          "longitude": -122.51083333333,
+          "latitude": 37.759444444444
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2350498"
+      },
+      {
+        "id": "sf-sight-san-francisco-zoo",
+        "name": "San Francisco Zoo",
+        "coordinate": {
+          "longitude": -122.50191211351284,
+          "latitude": 37.73346547475698
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1886334"
+      },
+      {
+        "id": "sf-sight-lake-merced",
+        "name": "Lake Merced",
+        "coordinate": {
+          "longitude": -122.4958,
+          "latitude": 37.7208
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q6476880"
+      },
+      {
+        "id": "sf-sight-exploratorium",
+        "name": "Exploratorium",
+        "coordinate": {
+          "longitude": -122.3976,
+          "latitude": 37.8014
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q206518"
+      },
+      {
+        "id": "sf-sight-sutro-tower",
+        "name": "Sutro Tower",
+        "coordinate": {
+          "longitude": -122.4528,
+          "latitude": 37.7552
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q650097"
+      },
+      {
+        "id": "sf-sight-conservatory-of-flowers",
+        "name": "Conservatory of Flowers",
+        "coordinate": {
+          "longitude": -122.46,
+          "latitude": 37.772
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q5163145"
+      },
+      {
+        "id": "sf-sight-the-fillmore",
+        "name": "The Fillmore",
+        "coordinate": {
+          "longitude": -122.433132,
+          "latitude": 37.784098
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1348537"
+      },
+      {
+        "id": "sf-sight-city-lights-bookstore",
+        "name": "City Lights Bookstore",
+        "coordinate": {
+          "longitude": -122.406575,
+          "latitude": 37.797628
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2394278"
+      },
+      {
+        "id": "sf-sight-washington-square",
+        "name": "Washington Square",
+        "coordinate": {
+          "longitude": -122.41,
+          "latitude": 37.8009
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q7972206"
+      },
+      {
+        "id": "sf-sight-university-of-san-francisco",
+        "name": "University of San Francisco",
+        "coordinate": {
+          "longitude": -122.451944,
+          "latitude": 37.779444
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1887879"
+      },
+      {
+        "id": "sf-sight-stern-grove",
+        "name": "Stern Grove",
+        "coordinate": {
+          "longitude": -122.478,
+          "latitude": 37.7362
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q7512507"
+      },
+      {
+        "id": "sf-sight-treasure-island",
+        "name": "Treasure Island",
+        "coordinate": {
+          "longitude": -122.37111111111,
+          "latitude": 37.824166666667
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q778565"
+      }
+    ],
+    "bay-area": [
+      {
+        "id": "bay-area-sight-golden-gate-bridge",
+        "name": "Golden Gate Bridge",
+        "coordinate": {
+          "longitude": -122.47861111111,
+          "latitude": 37.819722222222
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q44440"
+      },
+      {
+        "id": "bay-area-sight-alcatraz",
+        "name": "Alcatraz",
+        "coordinate": {
+          "longitude": -122.4228329,
+          "latitude": 37.8267199
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q131354"
+      },
+      {
+        "id": "bay-area-sight-bay-bridge",
+        "name": "Bay Bridge",
+        "coordinate": {
+          "longitude": -122.34666666667,
+          "latitude": 37.818055555556
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q771404"
+      },
+      {
+        "id": "bay-area-sight-coit-tower",
+        "name": "Coit Tower",
+        "coordinate": {
+          "longitude": -122.405833,
+          "latitude": 37.8025
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1107297"
+      },
+      {
+        "id": "bay-area-sight-oracle-park",
+        "name": "Oracle Park",
+        "coordinate": {
+          "longitude": -122.38944444444,
+          "latitude": 37.778333333333
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q298585"
+      },
+      {
+        "id": "bay-area-sight-fisherman-s-wharf",
+        "name": "Fisherman's Wharf",
+        "coordinate": {
+          "longitude": -122.415673,
+          "latitude": 37.808313
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1324280"
+      },
+      {
+        "id": "bay-area-sight-stanford-university",
+        "name": "Stanford University",
+        "coordinate": {
+          "longitude": -122.17027777777778,
+          "latitude": 37.4275
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q41506"
+      },
+      {
+        "id": "bay-area-sight-uc-berkeley",
+        "name": "UC Berkeley",
+        "coordinate": {
+          "longitude": -122.25833333333334,
+          "latitude": 37.871944444444445
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q168756"
+      },
+      {
+        "id": "bay-area-sight-apple-park",
+        "name": "Apple Park",
+        "coordinate": {
+          "longitude": -122.009002,
+          "latitude": 37.334787
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q22041180"
+      },
+      {
+        "id": "bay-area-sight-googleplex",
+        "name": "Googleplex",
+        "coordinate": {
+          "longitude": -122.084442,
+          "latitude": 37.422053
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q694178"
+      },
+      {
+        "id": "bay-area-sight-computer-history-museum",
+        "name": "Computer History Museum",
+        "coordinate": {
+          "longitude": -122.077,
+          "latitude": 37.4144
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q964035"
+      },
+      {
+        "id": "bay-area-sight-levi-s-stadium",
+        "name": "Levi's Stadium",
+        "coordinate": {
+          "longitude": -121.97,
+          "latitude": 37.4034
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q7419343"
+      },
+      {
+        "id": "bay-area-sight-sap-center",
+        "name": "SAP Center",
+        "coordinate": {
+          "longitude": -121.90111111111,
+          "latitude": 37.332777777778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q261863"
+      },
+      {
+        "id": "bay-area-sight-winchester-mystery-house",
+        "name": "Winchester Mystery House",
+        "coordinate": {
+          "longitude": -121.95076,
+          "latitude": 37.31836
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q608039"
+      },
+      {
+        "id": "bay-area-sight-lick-observatory",
+        "name": "Lick Observatory",
+        "coordinate": {
+          "longitude": -121.64305555555555,
+          "latitude": 37.34111111111111
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q461613"
+      },
+      {
+        "id": "bay-area-sight-mount-diablo",
+        "name": "Mount Diablo",
+        "coordinate": {
+          "longitude": -121.914154997,
+          "latitude": 37.881697781
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q13359059"
+      },
+      {
+        "id": "bay-area-sight-muir-woods-national-monument",
+        "name": "Muir Woods National Monument",
+        "coordinate": {
+          "longitude": -122.571,
+          "latitude": 37.8919
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1195839"
+      },
+      {
+        "id": "bay-area-sight-point-reyes-lighthouse",
+        "name": "Point Reyes Lighthouse",
+        "coordinate": {
+          "longitude": -123.016389,
+          "latitude": 37.9975
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q779685"
+      },
+      {
+        "id": "bay-area-sight-mount-tamalpais",
+        "name": "Mount Tamalpais",
+        "coordinate": {
+          "longitude": -122.578,
+          "latitude": 37.9291
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q785665"
+      },
+      {
+        "id": "bay-area-sight-angel-island",
+        "name": "Angel Island",
+        "coordinate": {
+          "longitude": -122.43,
+          "latitude": 37.86
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q531734"
+      },
+      {
+        "id": "bay-area-sight-sonoma-plaza",
+        "name": "Sonoma Plaza",
+        "coordinate": {
+          "longitude": -122.453333,
+          "latitude": 38.293611
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q7562188"
+      },
+      {
+        "id": "bay-area-sight-charles-m-schulz-museum",
+        "name": "Charles M. Schulz Museum",
+        "coordinate": {
+          "longitude": -122.735,
+          "latitude": 38.46
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q657915"
+      },
+      {
+        "id": "bay-area-sight-jack-london-state-historic-park",
+        "name": "Jack London State Historic Park",
+        "coordinate": {
+          "longitude": -122.543056,
+          "latitude": 38.350556
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q6113737"
+      },
+      {
+        "id": "bay-area-sight-lake-merritt",
+        "name": "Lake Merritt",
+        "coordinate": {
+          "longitude": -122.2591,
+          "latitude": 37.8039
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q3623431"
+      },
+      {
+        "id": "bay-area-sight-jack-london-square",
+        "name": "Jack London Square",
+        "coordinate": {
+          "longitude": -122.2747,
+          "latitude": 37.7942
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1833634"
+      },
+      {
+        "id": "bay-area-sight-uss-hornet-museum",
+        "name": "USS Hornet Museum",
+        "coordinate": {
+          "longitude": -122.303,
+          "latitude": 37.7725
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q7870256"
+      },
+      {
+        "id": "bay-area-sight-oakland-airport",
+        "name": "Oakland Airport",
+        "coordinate": {
+          "longitude": -122.22083333333,
+          "latitude": 37.721388888889
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1165584"
+      },
+      {
+        "id": "bay-area-sight-sfo",
+        "name": "SFO",
+        "coordinate": {
+          "longitude": -122.375,
+          "latitude": 37.618888888889
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q8688"
+      },
+      {
+        "id": "bay-area-sight-san-jose-airport",
+        "name": "San Jose Airport",
+        "coordinate": {
+          "longitude": -121.92916666667,
+          "latitude": 37.362777777778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q1257392"
+      },
+      {
+        "id": "bay-area-sight-pigeon-point-lighthouse",
+        "name": "Pigeon Point Lighthouse",
+        "coordinate": {
+          "longitude": -122.39388889,
+          "latitude": 37.18166667
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q7193314"
+      },
+      {
+        "id": "bay-area-sight-filoli",
+        "name": "Filoli",
+        "coordinate": {
+          "longitude": -122.310694,
+          "latitude": 37.470389
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q478408"
+      },
+      {
+        "id": "bay-area-sight-california-s-great-america",
+        "name": "California's Great America",
+        "coordinate": {
+          "longitude": -121.972,
+          "latitude": 37.3959
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q987756"
+      },
+      {
+        "id": "bay-area-sight-six-flags-discovery-kingdom",
+        "name": "Six Flags Discovery Kingdom",
+        "coordinate": {
+          "longitude": -122.23,
+          "latitude": 38.137778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2001885"
+      },
+      {
+        "id": "bay-area-sight-hangar-one-moffett-field",
+        "name": "Hangar One (Moffett Field)",
+        "coordinate": {
+          "longitude": -122.053864,
+          "latitude": 37.412908
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q5647905"
+      },
+      {
+        "id": "bay-area-sight-mission-santa-clara",
+        "name": "Mission Santa Clara",
+        "coordinate": {
+          "longitude": -121.94158333333,
+          "latitude": 37.34925
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q195381"
+      },
+      {
+        "id": "bay-area-sight-tesla-factory",
+        "name": "Tesla Factory",
+        "coordinate": {
+          "longitude": -121.9425,
+          "latitude": 37.495
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q7705509"
+      },
+      {
+        "id": "bay-area-sight-lawrence-livermore-national-laboratory",
+        "name": "Lawrence Livermore National Laboratory",
+        "coordinate": {
+          "longitude": -121.7095,
+          "latitude": 37.686
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q519826"
+      },
+      {
+        "id": "bay-area-sight-mare-island-naval-shipyard",
+        "name": "Mare Island Naval Shipyard",
+        "coordinate": {
+          "longitude": -122.263333,
+          "latitude": 38.09
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q657784"
+      },
+      {
+        "id": "bay-area-sight-travis-air-force-base",
+        "name": "Travis Air Force Base",
+        "coordinate": {
+          "longitude": -121.9275,
+          "latitude": 38.262777777778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q3497425"
+      },
+      {
+        "id": "bay-area-sight-point-bonita-lighthouse",
+        "name": "Point Bonita Lighthouse",
+        "coordinate": {
+          "longitude": -122.529604,
+          "latitude": 37.815569
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q2100738"
+      },
+      {
+        "id": "bay-area-sight-bodega-bay",
+        "name": "Bodega Bay",
+        "coordinate": {
+          "longitude": -123.03861111111,
+          "latitude": 38.324444444444
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q889411"
+      },
+      {
+        "id": "bay-area-sight-half-moon-bay",
+        "name": "Half Moon Bay",
+        "coordinate": {
+          "longitude": -122.43694444444,
+          "latitude": 37.458888888889
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q983652"
+      },
+      {
+        "id": "bay-area-sight-sausalito",
+        "name": "Sausalito",
+        "coordinate": {
+          "longitude": -122.49027777778,
+          "latitude": 37.857777777778
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q828729"
+      },
+      {
+        "id": "bay-area-sight-calistoga",
+        "name": "Calistoga",
+        "coordinate": {
+          "longitude": -122.58277777778,
+          "latitude": 38.581388888889
+        },
+        "sourceURL": "https://www.wikidata.org/wiki/Q983598"
+      }
     ]
   }
 }

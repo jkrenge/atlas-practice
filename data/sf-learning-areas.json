@@ -1,0 +1,321 @@
+[
+  {
+    "id": "SF-ALCATRAZ",
+    "name": "Alcatraz",
+    "members": [],
+    "note": "Cut from the Census San Francisco county land: the island part within the outline below.",
+    "outline": [
+      [
+        -122.428,
+        37.823
+      ],
+      [
+        -122.418,
+        37.823
+      ],
+      [
+        -122.418,
+        37.831
+      ],
+      [
+        -122.428,
+        37.831
+      ],
+      [
+        -122.428,
+        37.823
+      ]
+    ]
+  },
+  {
+    "id": "SF-FISHERMAN-S-WHARF",
+    "name": "Fisherman's Wharf",
+    "members": [
+      "Fishermans Wharf",
+      "Aquatic Park / Ft. Mason"
+    ]
+  },
+  {
+    "id": "SF-NORTH-BEACH-AND-TELEGRAPH-HILL",
+    "name": "North Beach & Telegraph Hill",
+    "members": [
+      "North Beach",
+      "Telegraph Hill",
+      "Northern Waterfront"
+    ]
+  },
+  {
+    "id": "SF-CHINATOWN",
+    "name": "Chinatown",
+    "members": [
+      "Chinatown"
+    ]
+  },
+  {
+    "id": "SF-FINANCIAL-DISTRICT",
+    "name": "Financial District",
+    "members": [
+      "Financial District"
+    ]
+  },
+  {
+    "id": "SF-UNION-SQUARE",
+    "name": "Union Square",
+    "members": [
+      "Downtown / Union Square"
+    ]
+  },
+  {
+    "id": "SF-NOB-HILL",
+    "name": "Nob Hill",
+    "members": [
+      "Nob Hill",
+      "Lower Nob Hill",
+      "Polk Gulch"
+    ]
+  },
+  {
+    "id": "SF-RUSSIAN-HILL",
+    "name": "Russian Hill",
+    "members": [
+      "Russian Hill"
+    ]
+  },
+  {
+    "id": "SF-MARINA-AND-COW-HOLLOW",
+    "name": "Marina & Cow Hollow",
+    "members": [
+      "Marina",
+      "Cow Hollow",
+      "Union Street"
+    ]
+  },
+  {
+    "id": "SF-PACIFIC-HEIGHTS",
+    "name": "Pacific Heights",
+    "members": [
+      "Pacific Heights",
+      "Lower Pacific Heights",
+      "Presidio Heights",
+      "Laurel Heights / Jordan Park"
+    ]
+  },
+  {
+    "id": "SF-PRESIDIO",
+    "name": "Presidio",
+    "members": [
+      "Presidio National Park"
+    ]
+  },
+  {
+    "id": "SF-TENDERLOIN-AND-CIVIC-CENTER",
+    "name": "Tenderloin & Civic Center",
+    "members": [
+      "Tenderloin",
+      "Civic Center"
+    ]
+  },
+  {
+    "id": "SF-SOUTH-OF-MARKET-SOMA",
+    "name": "South of Market (SoMa)",
+    "members": [
+      "South of Market",
+      "Rincon Hill",
+      "South Beach"
+    ]
+  },
+  {
+    "id": "SF-MISSION-BAY",
+    "name": "Mission Bay",
+    "members": [
+      "Mission Bay"
+    ]
+  },
+  {
+    "id": "SF-HAYES-VALLEY",
+    "name": "Hayes Valley",
+    "members": [
+      "Hayes Valley"
+    ]
+  },
+  {
+    "id": "SF-JAPANTOWN",
+    "name": "Japantown",
+    "members": [
+      "Japantown"
+    ]
+  },
+  {
+    "id": "SF-WESTERN-ADDITION",
+    "name": "Western Addition",
+    "members": [
+      "Western Addition",
+      "Alamo Square",
+      "Anza Vista",
+      "Cathedral Hill",
+      "Lone Mountain"
+    ]
+  },
+  {
+    "id": "SF-HAIGHT-ASHBURY",
+    "name": "Haight-Ashbury",
+    "members": [
+      "Haight Ashbury",
+      "Panhandle",
+      "Ashbury Heights",
+      "Buena Vista",
+      "Cole Valley",
+      "Parnassus Heights",
+      "Lower Haight"
+    ]
+  },
+  {
+    "id": "SF-THE-CASTRO",
+    "name": "The Castro",
+    "members": [
+      "Castro",
+      "Eureka Valley",
+      "Duboce Triangle",
+      "Upper Market",
+      "Corona Heights",
+      "Dolores Heights",
+      "Mint Hill"
+    ]
+  },
+  {
+    "id": "SF-MISSION-DISTRICT",
+    "name": "Mission District",
+    "members": [
+      "Mission",
+      "Mission Dolores"
+    ]
+  },
+  {
+    "id": "SF-NOE-VALLEY",
+    "name": "Noe Valley",
+    "members": [
+      "Noe Valley"
+    ]
+  },
+  {
+    "id": "SF-POTRERO-HILL-AND-DOGPATCH",
+    "name": "Potrero Hill & Dogpatch",
+    "members": [
+      "Potrero Hill",
+      "Dogpatch",
+      "Showplace Square",
+      "Central Waterfront"
+    ]
+  },
+  {
+    "id": "SF-GOLDEN-GATE-PARK",
+    "name": "Golden Gate Park",
+    "members": [
+      "Golden Gate Park"
+    ]
+  },
+  {
+    "id": "SF-RICHMOND-DISTRICT",
+    "name": "Richmond District",
+    "members": [
+      "Inner Richmond",
+      "Outer Richmond",
+      "Lake Street",
+      "Seacliff",
+      "Sutro Heights",
+      "Lincoln Park / Ft. Miley",
+      "Presidio Terrace"
+    ]
+  },
+  {
+    "id": "SF-SUNSET-DISTRICT",
+    "name": "Sunset District",
+    "members": [
+      "Inner Sunset",
+      "Outer Sunset",
+      "Parkside",
+      "Golden Gate Heights"
+    ]
+  },
+  {
+    "id": "SF-TWIN-PEAKS-AND-WEST-OF-TWIN-PEAKS",
+    "name": "Twin Peaks & West of Twin Peaks",
+    "members": [
+      "Clarendon Heights",
+      "Midtown Terrace",
+      "Forest Knolls",
+      "Diamond Heights",
+      "Forest Hill",
+      "Laguna Honda",
+      "West Portal",
+      "St. Francis Wood",
+      "Miraloma Park",
+      "Mt. Davidson Manor",
+      "Sherwood Forest",
+      "Monterey Heights",
+      "Westwood Highlands",
+      "Westwood Park",
+      "Balboa Terrace",
+      "Ingleside Terraces",
+      "Merced Manor",
+      "Lakeshore",
+      "Stonestown",
+      "Parkmerced"
+    ]
+  },
+  {
+    "id": "SF-BERNAL-HEIGHTS",
+    "name": "Bernal Heights",
+    "members": [
+      "Bernal Heights",
+      "Holly Park",
+      "Peralta Heights"
+    ]
+  },
+  {
+    "id": "SF-SOUTHERN-SAN-FRANCISCO",
+    "name": "Southern San Francisco",
+    "members": [
+      "St. Marys Park",
+      "Glen Park",
+      "Fairmount",
+      "Sunnyside",
+      "Mission Terrace",
+      "Outer Mission",
+      "Cayuga",
+      "Excelsior",
+      "Crocker Amazon",
+      "Ingleside",
+      "Oceanview",
+      "Merced Heights",
+      "Portola",
+      "University Mound",
+      "McLaren Park",
+      "Visitacion Valley",
+      "Sunnydale",
+      "Little Hollywood"
+    ]
+  },
+  {
+    "id": "SF-BAYVIEW-HUNTERS-POINT",
+    "name": "Bayview–Hunters Point",
+    "members": [
+      "Bayview",
+      "Hunters Point",
+      "India Basin",
+      "Candlestick Point SRA",
+      "Silver Terrace",
+      "Apparel City",
+      "Produce Market",
+      "Bret Harte"
+    ]
+  },
+  {
+    "id": "SF-TREASURE-ISLAND",
+    "name": "Treasure Island",
+    "members": [
+      "Treasure Island",
+      "Yerba Buena Island"
+    ]
+  }
+]

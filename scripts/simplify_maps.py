@@ -13,7 +13,9 @@ from shapely.ops import polygonize, unary_union
 
 ROOT = Path(__file__).resolve().parents[1]
 LIMITS = {'us-states': 6000, 'germany-states': 2000, 'nyc-boroughs': 60,
-          'nyc-neighborhoods-focused': 60, 'nyc-neighborhoods': 60, 'world-countries': 12000}
+          'nyc-neighborhoods-focused': 60, 'nyc-neighborhoods': 60, 'world-countries': 12000,
+          'la-regions': 150, 'la-neighborhoods-focused': 80, 'bay-area-counties': 150,
+          'bay-area-cities': 100, 'sf-neighborhoods-focused': 20}
 MAX_AREA_CHANGE = 0.01
 WATER_PROBES = {
     'us-states': [(-87, 43.5), (-112.5, 41.1), (-81, 26.9)],
@@ -22,6 +24,12 @@ WATER_PROBES = {
     'nyc-boroughs': [(-73.965, 40.743), (-74.015, 40.72)],
     'nyc-neighborhoods-focused': [(-73.965, 40.743), (-74.015, 40.72),
         (-73.99278510511897, 40.70465085326032), (-73.95473150505875, 40.73979288426392)],
+    # Santa Monica Bay, Long Beach harbor; San Francisco Bay off the Ferry Building and mid-bay.
+    'la-regions': [(-118.55, 33.95), (-118.15, 33.70)],
+    'la-neighborhoods-focused': [(-118.55, 33.95), (-118.15, 33.70)],
+    'bay-area-counties': [(-122.37, 37.80), (-122.3, 37.65)],
+    'bay-area-cities': [(-122.37, 37.80), (-122.3, 37.65)],
+    'sf-neighborhoods-focused': [(-122.37, 37.80)],
 }
 
 

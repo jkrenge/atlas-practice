@@ -334,17 +334,25 @@ struct PackScreen: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var modes: [PracticeMode] { PracticeMode.available(in: pack) }
+    private var isCompact: Bool { modes.count <= 3 }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 hero
-                featured(.find)
-                modeSection("Against the clock", modes: modes.filter { $0 == .challenge })
-                if modes.contains(.challenge) { LeaderboardButton(map: pack.id) }
-                modeSection("On the map", modes: modes.filter { $0.usesMap && !$0.isLocation && $0 != .find })
-                modeSection("Names & facts", modes: modes.filter { !$0.usesMap })
-                modeSection("Place a pin", modes: modes.filter { $0.isLocation && $0 != .challenge })
+                if isCompact {
+                    // A few ways to play: one card right under the map, so all of them show without scrolling.
+                    modeSection("Ways to play", modes: modes)
+                    LeaderboardButton(map: pack.id)
+                    studyRow
+                } else {
+                    featured(.find)
+                    modeSection("Against the clock", modes: modes.filter { $0 == .challenge })
+                    if modes.contains(.challenge) { LeaderboardButton(map: pack.id) }
+                    modeSection("On the map", modes: modes.filter { $0.usesMap && !$0.isLocation && $0 != .find })
+                    modeSection("Names & facts", modes: modes.filter { !$0.usesMap })
+                    modeSection("Place a pin", modes: modes.filter { $0.isLocation && $0 != .challenge })
+                }
                 if let footnote = pack.footnote {
                     Text(footnote).font(.footnote.monospaced()).foregroundStyle(Color.atlasInk).labelTape()
                 }
@@ -372,14 +380,18 @@ struct PackScreen: View {
                     HStack(alignment: .top, spacing: 28) { stats }
                     VStack(alignment: .leading, spacing: 10) { stats }
                 }
-                // Side by side only when both labels fit on one line, so every pill keeps the same height.
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 10) { studyLinks }.lineLimit(1)
-                    VStack(spacing: 10) { studyLinks }
-                }.buttonStyle(SecondaryButtonStyle())
+                if !isCompact { studyRow }
             }.padding(16)
         }
         .atlasCard()
+    }
+
+    /// Side by side only when both labels fit on one line, so every pill keeps the same height.
+    private var studyRow: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) { studyLinks }.lineLimit(1)
+            VStack(spacing: 10) { studyLinks }
+        }.buttonStyle(SecondaryButtonStyle())
     }
 
     @ViewBuilder private var studyLinks: some View {
@@ -467,6 +479,10 @@ struct PackScreen: View {
                     .background(mode.tintFill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
+                    if isCompact && mode == .find {
+                        Text("Start here").font(.caption.monospaced().weight(.semibold)).foregroundStyle(Color.atlasInk)
+                            .labelTape(.atlasYellow).padding(.bottom, 3)
+                    }
                     Text(mode.title).font(.system(.headline, design: .serif, weight: .bold))
                     Text(mode.instruction).font(.subheadline).foregroundStyle(Color.atlasMuted)
                     if mode == .challenge, let best = record.highScore {

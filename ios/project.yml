@@ -14,7 +14,7 @@ packages:
   # Crash reports, usage events, feedback and the update prompt, sent to the Worker at AtlasLinks.api.
   BoringKit:
     url: https://github.com/jkrenge/boring-ass-app-kit
-    minorVersion: 0.2.2
+    minorVersion: 0.3.0
 targets:
   Atlas:
     type: application

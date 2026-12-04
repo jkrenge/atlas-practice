@@ -636,7 +636,7 @@
 			repositoryURL = "https://github.com/jkrenge/boring-ass-app-kit";
 			requirement = {
 				kind = upToNextMinorVersion;
-				minimumVersion = 0.2.2;
+				minimumVersion = 0.3.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

@@ -1553,6 +1553,7 @@ struct SettingsScreen: View {
     @Environment(ProgressStore.self) private var progress
     @State private var confirmingReset = false
     @State private var showingFeedback = false
+    @State private var unreadReply = false
     @AppStorage(Usage.key) private var shareUsage = true
 
     var body: some View {
@@ -1589,8 +1590,15 @@ struct SettingsScreen: View {
             AtlasListSection("Help") {
                 Link(destination: AtlasLinks.support) { Label("Help and support", systemImage: "questionmark.circle") }
                 Link(destination: AtlasLinks.privacy) { Label("Privacy policy", systemImage: "hand.raised") }
-                Button { showingFeedback = true } label: { Label("Send feedback", systemImage: "envelope") }
-                    .accessibilityIdentifier("send-feedback")
+                Button { showingFeedback = true } label: {
+                    HStack {
+                        Label("Send feedback", systemImage: "envelope")
+                        if unreadReply { Spacer(); Circle().fill(Color.atlasBlue).frame(width: 8, height: 8).accessibilityHidden(true) }
+                    }
+                }
+                .accessibilityValue(unreadReply ? "New reply" : "")
+                .accessibilityIdentifier("send-feedback")
+                .task { unreadReply = await BoringKit.hasUnreadReply() }
             }
             AtlasListSection("About") {
                 NavigationLink { SourcesScreen() } label: { Label("Map sources and credits", systemImage: "info.circle") }
@@ -1602,7 +1610,7 @@ struct SettingsScreen: View {
             } message: {
                 Text("Scores for every map and mode are deleted from this device. This can’t be undone.")
             }
-            .sheet(isPresented: $showingFeedback) { FeedbackView() }
+            .sheet(isPresented: $showingFeedback, onDismiss: { Task { unreadReply = await BoringKit.hasUnreadReply() } }) { FeedbackView() }
             .atlasParallax()
             .atlasScreen(.settings)
             .foregroundStyle(Color.atlasInk)
